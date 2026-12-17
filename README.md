@@ -8,6 +8,8 @@
 
 **바로 들어보기** · [칼날 맞부딪힘](https://sar1241.github.io/game-sfx-skill/?sound=parry) · [검 뽑기](https://sar1241.github.io/game-sfx-skill/?sound=draw) · [나무문 열기](https://sar1241.github.io/game-sfx-skill/?sound=wooddoor) · [눈 밟기](https://sar1241.github.io/game-sfx-skill/?sound=snow) · [까마귀 울음](https://sar1241.github.io/game-sfx-skill/?sound=crow)
 
+**동작별로 들어보기** · [톱질](https://sar1241.github.io/game-sfx-skill/?sound=saw) · [사다리 오르기](https://sar1241.github.io/game-sfx-skill/?sound=ladder) · [기관단총 3점사](https://sar1241.github.io/game-sfx-skill/?sound=burst) · [계곡 시냇물](https://sar1241.github.io/game-sfx-skill/?sound=brook) · [시간 되감기](https://sar1241.github.io/game-sfx-skill/?sound=rewind)
+
 ## 브라우저에서 사용하기
 
 1. **기본 효과음 200개 중 하나를 고르세요.** 전투, 마법, 인터페이스, 움직임, 환경, SF, 사물, 악기·아케이드에서 찾거나 한글과 영어로 검색하세요. 활시위 당기기, 화살 발사, 화살이 과녁에 박히는 소리처럼 동작별로 고를 수 있습니다.
@@ -72,7 +74,7 @@ node skills/game-sfx/scripts/studio.js render sword.json sword.wav
 | 환경 루프 | `$game-sfx 밤바다 파도와 작은 빗방울이 들리는 스테레오 루프를 12초로 만들어 줘. 배경음악이 들어갈 자리를 남겨줘.` |
 | 수정 | `$game-sfx 두 번째 버전의 접촉 시점과 음높이는 유지하고, 금속 잔향만 더 작게 줄여서 새 폴더에 저장해 줘.` |
 
-웹과 스킬에서 함께 쓰는 Studio 엔진은 108가지 합성 소리를 조합합니다. Python 일괄 제작 모드는 21가지 합성 소리와 직접 그린 음높이·음량 곡선을 조합합니다. 같은 시드와 설계도, 같은 실행 환경을 보관하면 변주를 다시 만들 수 있습니다. 재질별 공명, 입자음, 공기의 움직임을 조합하는 방식이라 정밀한 자연 현장음이나 사람 목소리에는 한계가 있습니다.
+웹과 스킬에서 함께 쓰는 Studio 엔진은 141가지 합성 소리를 조합합니다. Python 일괄 제작 모드는 21가지 합성 소리와 직접 그린 음높이·음량 곡선을 조합합니다. 같은 시드와 설계도, 같은 실행 환경을 보관하면 변주를 다시 만들 수 있습니다. 재질별 공명, 입자음, 공기의 움직임을 조합하는 방식이라 정밀한 자연 현장음이나 사람 목소리에는 한계가 있습니다.
 
 ## 샘플을 직접 만들기
 

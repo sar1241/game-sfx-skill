@@ -109,6 +109,39 @@ const GameSFX = (() => {
     cymbal: ['심벌 울림', 'Cymbal wash'],
     squelch: ['무전기 잡음', 'Radio static'],
     distress: ['구조 신호음', 'SOS signal'],
+    teeth: ['톱니 마찰', 'Saw teeth'],
+    rail: ['철판 긁힘', 'Iron slide'],
+    haul: ['사슬 감기', 'Chain hoist'],
+    micro: ['미세 조립음', 'Micro assembly'],
+    rung: ['나무 발판', 'Wooden rung'],
+    spike: ['가시 돌출', 'Spike thrust'],
+    gravel: ['자갈 마찰', 'Shifting gravel'],
+    boulder: ['암석 충돌', 'Rock impact'],
+    rumble: ['지면 진동', 'Ground rumble'],
+    shot: ['짧은 총성', 'Short gunshot'],
+    split: ['장작 쪼개짐', 'Splintering wood'],
+    canvas: ['천막 펼치기', 'Canvas snap'],
+    draft: ['스치는 기류', 'Passing air'],
+    tension: ['팽팽해지는 줄', 'String tension'],
+    braid: ['밧줄 마찰', 'Rope friction'],
+    rill: ['흐르는 물', 'Running water'],
+    arc: ['전기 방전', 'Electric arc'],
+    backspin: ['거꾸로 감기는 시계', 'Reversing clock'],
+    joint: ['경첩 마찰', 'Hinge friction'],
+    pin: ['금속 핀', 'Metal pin'],
+    drive: ['회전 구동축', 'Drive shaft'],
+    packet: ['전자 신호열', 'Digital pulses'],
+    suction: ['진흙에서 발 빼기', 'Mud suction'],
+    flurry: ['바람에 날리는 입자', 'Windblown grains'],
+    rustle: ['가랑잎 마찰', 'Leaf rustle'],
+    kindling: ['장작 불꽃', 'Popping logs'],
+    insects: ['풀벌레 합창', 'Insect chorus'],
+    wingbeat: ['곤충 날갯짓', 'Insect wings'],
+    comb: ['오르골 금속 빗살', 'Music box tine'],
+    chimeBell: ['주물 종 울림', 'Cast bell'],
+    palm: ['가까운 손뼉', 'Nearby claps'],
+    songbird: ['작은 새의 지저귐', 'Songbird phrases'],
+    spring: ['스프링 떨림', 'Spring rattle'],
     sine: ['사인파', 'Sine'],
     triangle: ['삼각파', 'Triangle'],
     square: ['사각파', 'Square'],
@@ -138,7 +171,7 @@ const GameSFX = (() => {
   // prettier-ignore
   const recipes = [
     ['slash', '검 휘두르기', 'Sword Slash', 0, 'sword', 0.8, 13, [['bladeAir', 94, 0, 0, 55], ['bladeRing', 45, 17, 1, 95, 14], ['bladeSlide', 47, 6, 2, 22, -9]]],
-    ['fireball', '파이어볼', 'Fireball', 1, 'fire', 1.15, 22, [['fire', 84], ['bladeAir', 70, 0, -7, 68], ['logfire', 48, 5, -4, 73], ['boom', 68, 33, 3], ['crack', 49, 36, 0, 63]]],
+    ['fireball', '파이어볼', 'Fireball', 1, 'fire', 1.15, 24, [['logfire', 49, 0, 1, 53], ['bladeAir', 66, 0, -7, 65], ['draft', 61, 6, -4, 54], ['boom', 89, 54, 1], ['report', 81, 55, 1, 83], ['fire', 58, 57, -2]]],
     ['coin', '코인 획득', 'Coin Pickup', 2, 'coin', 0.48, 13, [['coin', 85], ['click', 29, 0, 3, 21], ['spark', 33, 18, 4]]],
     ['jump', '점프', 'Jump', 3, 'boot', 0.36, 7, [['jump', 78], ['step', 48, 0, 3, 50], ['swoosh', 30, 1, 5]]],
     ['heal', '체력 회복', 'Healing', 1, 'heart', 1.42, 42, [['heal', 78], ['spark', 47, 12], ['bubble', 36, 3, 1, 32]]],
@@ -158,22 +191,22 @@ const GameSFX = (() => {
     ['punch', '주먹 타격', 'Punch', 0, 'boom', 0.35, 7, [['impact', 93, 2, 0, 93], ['cloth', 64, 0, -4, 48], ['clap', 70, 1, -7, 51], ['sole', 65, 3, -3, 79]]],
     ['arrow', '화살 발사', 'Arrow Shot', 0, 'sword', 0.63, 10, [['twang', 84, 0, 2, 53], ['wood', 41, 0, 8, 19], ['bladeAir', 71, 2, 6, 50, 37], ['edge', 48, 6, 9, 69, 52]]],
     ['snow', '눈 밟기', 'Snow Step', 3, 'ice', 0.43, 3, [['powder', 91, 1, 1], ['sole', 60, 0, -4, 66], ['scrape', 36, 28, 3, 65]]],
-    ['camp', '타닥이는 모닥불', 'Campfire', 4, 'fire', 7, 4, [['logfire', 91], ['fire', 38, 0, -9, 75], ['embers', 27, 0, -2]]],
+    ['camp', '타닥이는 모닥불', 'Campfire', 4, 'fire', 7, 5, [['kindling', 88], ['logfire', 52, 0, -2], ['embers', 22, 0, -3]]],
     ['yes', '선택 확인', 'Confirm', 2, 'cursor', 0.31, 9, [['up', 78], ['click', 56, 0, 3, 35]]],
-    ['no', '선택 취소', 'Cancel', 2, 'cursor', 0.39, 8, [['down', 77], ['click', 46, 1, -6, 34]]],
+    ['no', '선택 취소', 'Cancel', 2, 'cursor', 0.39, 6, [['triangle', 66, 0, 0, 26, 0, 0, 621, 590], ['triangle', 74, 24, 0, 49, 0, 0, 337, 284], ['click', 41, 1, -6, 28]]],
     ['warp', '순간 이동', 'Blink', 1, 'crystal', 0.62, 41, [['swoosh', 78, 0, 7], ['spark', 49, 16, -4], ['bubble', 61, 9, 3]]],
     ['splash', '물에 뛰어들기', 'Water Splash', 3, 'wave', 0.81, 16, [['spray', 96, 0, 0], ['bubbles', 53, 14, 2, 75], ['impact', 61, 0, -4, 48], ['spray', 49, 14, 5, 74, 37]]],
-    ['breeze', '산골짜기 바람', 'Mountain Wind', 4, 'cloud', 8, 15, [['gust', 83], ['wind', 47, 0, -1]]],
-    ['engine', '우주선 엔진', 'Thruster', 5, 'gun', 4, 8, [['hum', 78], ['wind', 65, 0, -5], ['embers', 11]]],
+    ['breeze', '산골짜기 바람', 'Mountain Wind', 4, 'cloud', 8, 15, [['wind', 69, 0, -1], ['gust', 52, 0, -3], ['draft', 53, 9, -5, 56, -42], ['draft', 43, 54, 4, 77, 49]]],
+    ['engine', '우주선 엔진', 'Thruster', 5, 'gun', 4, 8, [['drive', 76, 0, -6], ['hum', 54, 0, -2], ['wind', 56, 0, -5], ['rumble', 44, 0, 1], ['drive', 48, 21, 5, 72, 17]]],
     ['charge', '에너지 충전', 'Charge Up', 5, 'bolt', 1.25, 26, [['power', 65], ['spark', 44, 12, -6], ['swoosh', 53, 13, 4, 82, 0, 1], ['blip', 45, 86, 8]]],
-    ['crush', '바위 부수기', 'Rock Smash', 0, 'boom', 0.89, 24, [['stone', 92, 0, -6, 56], ['crack', 74, 1, -8, 61], ['debris', 79, 5, -9], ['pebbles', 55, 19, -7], ['impact', 56, 1, -5, 45]]],
+    ['crush', '바위 부수기', 'Rock Smash', 0, 'boom', 0.89, 22, [['boulder', 93, 0, -5, 69], ['split', 69, 1, -6, 44], ['gravel', 80, 8, -2], ['gravel', 56, 21, 3, 91, -31], ['impact', 58, 1, -7, 38]]],
     ['parry', '칼날 맞부딪힘', 'Blade Parry', 0, 'sword', 1.01, 24, [['steelHit', 97, 0, 0, 46], ['bladeRing', 80, 1, 0, 99, -22], ['bladeRing', 56, 3, 3, 79, 32], ['bladeSlide', 50, 2, 1, 21, 26]]],
     ['treasure', '보물상자 열기', 'Treasure Chest', 2, 'coin', 1.57, 31, [['latch', 61, 0, -2, 21], ['strain', 53, 4, 6, 30], ['coins', 47, 17, 2, 36], ['reward', 73, 24, 5]]],
     ['dash', '빠른 대시', 'Dash', 3, 'boot', 0.44, 17, [['swoosh', 85], ['step', 59, 0, -3, 41], ['edge', 55, 4, -2]]],
-    ['grass', '풀숲 발소리', 'Grass Step', 3, 'leaf', 0.39, 4, [['grass', 83, 0, 0, 81], ['sole', 64, 2, -1, 77], ['cloth', 49, 6, 3]]],
-    ['stone', '자갈길 발소리', 'Gravel Step', 3, 'boot', 0.42, 6, [['pebbles', 88, 0, 0], ['sole', 63, 0, 1, 82], ['stone', 46, 9, 5, 37]]],
+    ['grass', '풀숲 발소리', 'Grass Step', 3, 'leaf', 0.39, 4, [['rustle', 72, 0, 2, 83], ['sole', 79, 1, 0, 89], ['grass', 52, 7, 2, 86], ['cloth', 37, 14, 1]]],
+    ['stone', '자갈길 발소리', 'Gravel Step', 3, 'boot', 0.42, 5, [['sole', 84, 0, -2, 86], ['gravel', 87, 1, 1, 87, -8], ['gravel', 67, 24, 3, 92, 27], ['gravel', 53, 47, -2, 90, -21]]],
     ['drop', '물방울', 'Water Drop', 4, 'drop', 0.43, 23, [['droplet', 89, 0, -1], ['spray', 26, 1, 5, 27]]],
-    ['data', '데이터 전송', 'Data Burst', 5, 'bolt', 0.74, 13, [['zap', 42, 0, 8], ['blip', 65, 0, 3, 27], ['up', 82, 29, 4]]],
+    ['data', '데이터 전송', 'Data Burst', 5, 'bolt', 0.74, 7, [['packet', 71, 0, 3, 59], ['packet', 41, 5, -9, 47], ['up', 64, 58, 4]]],
     ['alert', '경고음', 'Warning', 2, 'heart', 0.63, 4, [['blip', 60, 0, 4, 34], ['blip', 55, 28, 4, 49], ['blip', 61, 56, 9, 73]]],
     ['cannon', '대포 발사', 'Cannon', 0, 'gun', 1.78, 37, [['report', 96, 0, -10, 73], ['boom', 89, 1, -8], ['link', 43, 11, -12, 41], ['panel', 48, 5, -8, 61], ['report', 48, 27, -11, 70, -48]]],
     ['shieldspell', '보호막 생성', 'Barrier', 1, 'shield', 1.08, 35, [['bowl', 58, 0, -5, 49, 0, 1], ['glass', 62, 29, -3], ['choir', 46, 12, 2, 77], ['steel', 42, 27, 4], ['spark', 42, 33, 2]]],
@@ -183,32 +216,32 @@ const GameSFX = (() => {
     ['sheath', '검집에 넣기', 'Sheathe Blade', 0, 'sword', 0.67, 10, [['bladeSlide', 75, 0, -3, 64, 10, 1], ['steelHit', 77, 61, -4, 85], ['panel', 81, 61, 7], ['bladeRing', 31, 62, -2, 44]]],
     ['daggers', '쌍단검 연격', 'Twin Daggers', 0, 'sword', 0.65, 12, [['bladeAir', 81, 0, 5, 45, -48], ['bladeSlide', 63, 4, 7, 23, -34], ['bladeRing', 44, 15, 5, 45, -37], ['bladeAir', 90, 37, 3, 74, 50], ['bladeSlide', 60, 41, 5, 40, 36], ['bladeRing', 49, 53, 4, 95, 41]]],
     ['spear', '창 찌르기', 'Spear Thrust', 0, 'sword', 0.51, 8, [['swoosh', 67, 0, 5, 46], ['wood', 51, 8, 6, 21], ['impact', 87, 23, 1], ['grit', 37, 28, 4]]],
-    ['axe', '도끼로 장작 패기', 'Axe Chop', 0, 'axe', 0.74, 14, [['bladeAir', 54, 0, -7, 42], ['panel', 89, 17, 5, 71], ['crack', 87, 19, -4, 60], ['strain', 65, 21, 9], ['wood', 46, 37, 1, 61]]],
-    ['mace', '철퇴 강타', 'Mace Strike', 0, 'axe', 0.97, 31, [['link', 62, 0, -8, 38], ['impact', 95, 18, -5], ['steel', 55, 20, -11], ['drum', 68, 21, -4]]],
-    ['bowdraw', '활시위 당기기', 'Draw Bow', 0, 'bow', 0.87, 6, [['strain', 68, 0, 7, 96], ['cloth', 57, 0, -4, 85], ['twang', 34, 42, -6, 55, 0, 1], ['creak', 31, 8, 4, 82]]],
+    ['axe', '도끼로 장작 패기', 'Axe Chop', 0, 'axe', 0.74, 12, [['draft', 39, 0, -4, 24], ['panel', 75, 15, 3, 53], ['split', 98, 16, 1, 76], ['split', 61, 26, 5, 46], ['rung', 61, 52, -5, 58, -28], ['rung', 52, 68, 2, 68, 33]]],
+    ['mace', '철퇴 강타', 'Mace Strike', 0, 'axe', 0.97, 24, [['haul', 59, 0, -7, 26], ['impact', 95, 17, -5, 48], ['steelHit', 78, 18, -9, 72], ['boulder', 61, 19, -2, 48], ['haul', 42, 28, -5, 49]]],
+    ['bowdraw', '활시위 당기기', 'Draw Bow', 0, 'bow', 0.87, 6, [['tension', 80, 0, 3, 94], ['strain', 55, 9, 6, 90], ['braid', 39, 0, 2, 82], ['cloth', 32, 2, -5, 65]]],
     ['target', '화살이 과녁에 박힘', 'Arrow Hits Target', 0, 'bow', 0.61, 11, [['panel', 83, 0, 7, 48], ['impact', 57, 1, -2, 49], ['twang', 57, 5, -5, 81], ['grass', 49, 0, -5, 47]]],
     ['crossbow', '석궁 발사', 'Crossbow Release', 0, 'bow', 0.79, 16, [['tick', 72, 0, -7, 25], ['twang', 91, 4, -4, 75], ['ratchet', 43, 5, 6, 28], ['edge', 62, 7, 3, 74, 37]]],
     ['whip', '채찍 휘두르기', 'Whip Crack', 0, 'bolt', 0.68, 27, [['bladeAir', 65, 0, 5, 52, -51], ['edge', 46, 4, 6, 48, 58], ['report', 99, 28, 10, 33], ['crack', 65, 29, 8, 45]]],
     ['ricochet', '도탄', 'Bullet Ricochet', 0, 'gun', 0.97, 21, [['stone', 86, 0, 7, 24], ['vector', 66, 2, 0, 78, 54, 0, 3800, 652], ['steel', 56, 2, 9]]],
     ['pistol', '권총 발사', 'Pistol Shot', 0, 'gun', 0.7, 22, [['report', 98, 0, 2, 77], ['impact', 61, 0, 1, 46], ['steelHit', 44, 4, 0, 19], ['tick', 46, 16, 1, 13]]],
-    ['burst', '기관단총 3점사', 'Three Round Burst', 0, 'gun', 0.72, 18, [['report', 89, 0, 3, 20], ['steelHit', 39, 5, 3, 11], ['report', 90, 14, 4, 23], ['steelHit', 41, 19, 4, 14], ['report', 96, 28, 3, 41], ['impact', 53, 28, -2, 59]]],
+    ['burst', '기관단총 3점사', 'Three Round Burst', 0, 'gun', 0.72, 16, [['shot', 94, 0, 2, 47], ['shot', 92, 16, 3, 56], ['shot', 97, 32, 1, 91], ['report', 42, 33, -4]]],
     ['reload', '탄창 교체', 'Magazine Reload', 0, 'gun', 1.28, 9, [['tick', 64, 0, 2, 9], ['bladeSlide', 44, 3, -8, 17], ['link', 41, 7, -4, 16], ['steelHit', 82, 41, -7, 23], ['latch', 64, 43, 1, 29], ['scrape', 57, 58, -6, 53], ['steelHit', 76, 75, -3]]],
-    ['shell', '탄피 떨어짐', 'Spent Casing', 0, 'gun', 0.96, 24, [['steel', 77, 0, 11, 41, -22], ['glass', 43, 2, 1, 35], ['steel', 57, 29, 12, 43, 7], ['steel', 42, 49, 11, 51, 35], ['tick', 38, 65, 4]]],
+    ['shell', '탄피 떨어짐', 'Spent Casing', 0, 'gun', 0.96, 18, [['pin', 63, 0, 7, 31, -22], ['steel', 48, 0, 14, 31, -22], ['pin', 51, 27, 8, 41, 7], ['pin', 42, 43, 6, 53, 26], ['pin', 32, 53, 8, 55, 34], ['micro', 25, 60, -1, 83, 42]]],
     ['grenade', '수류탄 핀 뽑기', 'Grenade Pin', 0, 'boom', 0.53, 6, [['click', 78, 0, -3, 24], ['scrape', 49, 5, 3, 44], ['link', 82, 29, 7]]],
     ['armor', '갑옷 관통', 'Armor Pierce', 0, 'shield', 0.84, 18, [['steelHit', 88, 0, -4, 63], ['bladeSlide', 63, 1, -6, 31], ['crack', 68, 5, -1, 56], ['impact', 90, 9, -4], ['link', 54, 10, 0]]],
     ['shatter', '방패 파괴', 'Shield Shatter', 0, 'shield', 1.24, 25, [['gong', 63, 0, 3], ['wood', 91, 3, -2, 48], ['crack', 84, 7, -1], ['link', 70, 18, -2], ['grit', 57, 32, 1]]],
     ['stun', '기절', 'Dazed', 0, 'star', 1.31, 17, [['impact', 87, 0, 0, 28], ['whistle', 38, 6, 1, 57, -44], ['chime', 40, 17, 4, 73, 45], ['whistle', 30, 31, 5]]],
-    ['roar', '보스 포효', 'Boss Roar', 0, 'fang', 2.2, 39, [['snarl', 81, 0, -3], ['growl', 47, 3, -8, 76, -31], ['boom', 50, 2, -4, 64], ['snarl', 46, 19, 2, 72, 37]]],
+    ['roar', '보스 포효', 'Boss Roar', 0, 'fang', 2.2, 34, [['snarl', 87, 0, -3], ['growl', 42, 4, -7, 71, -31], ['boom', 39, 2, -4, 49], ['snarl', 54, 24, 3, 67, 37], ['draft', 42, 11, -4, 58], ['snarl', 45, 60, -9, 81]]],
 
     // Magic
     ['meteor', '운석 낙하', 'Meteor Fall', 1, 'fire', 2.18, 38, [['whistle', 48, 0, -7, 48, 24, 1], ['fire', 71, 0, -5, 65], ['boom', 96, 42, -3], ['stone', 81, 44, -4, 43], ['grit', 50, 53, 0]]],
     ['fountain', '물기둥 소환', 'Water Spout', 1, 'wave', 1.61, 29, [['spray', 68, 0, 3, 56, 0, 1], ['power', 50, 2, 3, 49], ['cascade', 85, 33, 3, 58], ['spray', 88, 36, -2], ['spark', 42, 55, 4]]],
-    ['vine', '덩굴 속박', 'Vine Snare', 1, 'leaf', 1.13, 18, [['grass', 79, 0, -3, 86, -33], ['strain', 78, 3, 3, 78], ['wood', 57, 38, 1, 35, 32], ['twang', 56, 47, -3, 69]]],
-    ['thorn', '가시 솟기', 'Thorn Volley', 1, 'leaf', 0.89, 19, [['pebbles', 50, 0, 4, 49], ['strain', 71, 0, 8, 38], ['crack', 65, 3, 6, 28, -50], ['twang', 51, 7, 11, 32, -42], ['crack', 74, 19, 5, 32], ['crack', 86, 37, 8, 44, 54], ['grass', 76, 26, 4]]],
-    ['earthquake', '대지진', 'Earthquake', 1, 'axe', 2.82, 37, [['boom', 91, 0, -8], ['stone', 72, 0, -9, 38, -55], ['grit', 70, 6, -7], ['boom', 74, 27, -3, 78, 25], ['crack', 66, 47, -8, 57]]],
-    ['blizzard', '눈보라', 'Blizzard', 1, 'ice', 2.69, 36, [['gust', 79, 0, 6], ['ice', 69, 5, 2, 52, -56], ['powder', 53, 11, 4, 72], ['shards', 65, 33, 3, 89, 48]]],
+    ['vine', '덩굴 속박', 'Vine Snare', 1, 'leaf', 1.13, 16, [['rustle', 76, 0, -2, 61, -49], ['braid', 64, 9, 1, 47, 29], ['rustle', 76, 27, 2, 64, 45], ['tension', 43, 34, 1, 58], ['strain', 55, 44, 1, 79], ['cloth', 61, 42, -2, 64], ['twang', 35, 68, -4, 61]]],
+    ['thorn', '가시 솟기', 'Thorn Volley', 1, 'leaf', 0.89, 17, [['split', 55, 0, -4, 41], ['gravel', 46, 1, -1, 57], ['spike', 73, 10, 0, 35, -55], ['spike', 79, 29, 3, 46], ['spike', 86, 48, 6, 75, 52], ['grass', 39, 51, 2, 80]]],
+    ['earthquake', '대지진', 'Earthquake', 1, 'axe', 2.82, 34, [['rumble', 97, 0, -2], ['boulder', 71, 0, -9, 38, -55], ['gravel', 65, 6, -7], ['boom', 69, 27, -5, 78, 25], ['boulder', 73, 47, -6, 57], ['gravel', 55, 62, -1, 94, 43]]],
+    ['blizzard', '눈보라', 'Blizzard', 1, 'ice', 2.69, 26, [['gust', 84, 0, 6], ['flurry', 76, 0, 2, 93, -48], ['powder', 49, 10, 4, 72], ['flurry', 69, 24, 4, 95, 51], ['ice', 32, 37, 4, 69]]],
     ['freeze', '시간 정지', 'Time Stop', 1, 'clock', 1.52, 52, [['tick', 85, 0, 2, 12], ['tick', 80, 17, -1, 19], ['tick', 71, 41, -6, 35], ['bowl', 59, 0, 5, 68, 0, 1], ['bass', 72, 68, -3]]],
-    ['rewind', '시간 되감기', 'Time Rewind', 1, 'clock', 1.46, 31, [['ratchet', 51, 0, -4, 85, 0, 1], ['spark', 44, 4, -9, 76, 0, 1], ['vector', 55, 0, 0, 84, 0, 0, 152, 1832], ['tick', 64, 83, 5]]],
+    ['rewind', '시간 되감기', 'Time Rewind', 1, 'clock', 1.46, 24, [['backspin', 81, 0, 0, 82, 0, 1], ['draft', 43, 7, 2, 78, 0, 1], ['bell', 37, 1, 5, 80, 0, 1], ['latch', 64, 81, 4, 59]]],
     ['curse', '저주의 낙인', 'Curse Mark', 1, 'fang', 1.8, 47, [['choir', 74, 0, -8, 96, 0, 1], ['growl', 45, 14, -4, 66], ['gong', 86, 43, -5]]],
     ['summon', '정령 소환', 'Spirit Summon', 1, 'crystal', 2.47, 53, [['bowl', 78, 0, 5], ['choir', 58, 14, 7], ['flute', 54, 23, 2, 70, -30], ['spark', 55, 48, 6]]],
     ['drain', '생명력 흡수', 'Life Drain', 1, 'heart', 1.67, 27, [['splash', 62, 0, -6, 77, 0, 1], ['growl', 63, 6, 4, 73, 0, 1], ['bass', 73, 62, 2], ['bubble', 48, 69, -3]]],
@@ -245,92 +278,92 @@ const GameSFX = (() => {
     ['map', '지도 펼치기', 'Unfold Map', 2, 'book', 0.72, 4, [['paper', 68, 0, -5, 66], ['paper', 78, 23, 2, 84, -34], ['paper', 62, 48, 1, 77, 40], ['cloth', 51, 52, 0, 62]]],
 
     // Movement
-    ['sand', '모래밭 발소리', 'Sand Step', 3, 'boot', 0.45, 3, [['sand', 78, 0, -1], ['sole', 53, 0, -6, 83], ['scrape', 42, 7, 0]]],
-    ['mud', '진흙 발소리', 'Mud Step', 3, 'boot', 0.63, 7, [['sole', 78, 0, -4, 66], ['spray', 49, 2, -8, 54], ['bubbles', 78, 28, -6, 69], ['scrape', 45, 31, -6, 67, 0, 1]]],
+    ['sand', '모래밭 발소리', 'Sand Step', 3, 'boot', 0.45, 4, [['sand', 76, 0, -4, 93], ['sole', 67, 0, -6, 81], ['sand', 49, 35, 1, 95, 23]]],
+    ['mud', '진흙 발소리', 'Mud Step', 3, 'boot', 0.63, 6, [['sole', 81, 0, -4, 59], ['spray', 48, 1, -8, 49], ['suction', 84, 31, -4, 87], ['bubbles', 38, 35, -4, 58]]],
     ['puddle', '웅덩이 밟기', 'Puddle Step', 3, 'drop', 0.48, 11, [['spray', 92, 0, 2], ['sole', 79, 0, -1, 67], ['droplet', 38, 31, 4, 50, 38]]],
     ['metalstep', '철판 발소리', 'Metal Step', 3, 'boot', 0.43, 24, [['sole', 76, 0, 1, 77], ['steelHit', 72, 1, -8, 55], ['steel', 65, 1, -7], ['link', 28, 7, 1, 59]]],
     ['tile', '타일 구두 굽', 'Heel on Tile', 3, 'boot', 0.31, 18, [['stone', 66, 0, 8, 45], ['tick', 49, 1, -4, 38], ['sole', 52, 25, 3, 71], ['stone', 43, 27, 5, 58]]],
-    ['leaves', '낙엽 밟기', 'Leaf Crunch', 3, 'leaf', 0.58, 6, [['grass', 79, 0, 4, 79], ['paper', 75, 6, -1], ['sole', 55, 1, 2, 63], ['crack', 41, 16, 7, 50]]],
+    ['leaves', '낙엽 밟기', 'Leaf Crunch', 3, 'leaf', 0.58, 5, [['grass', 61, 0, 3, 77], ['rustle', 69, 2, 1, 86], ['sole', 77, 1, 1, 81], ['paper', 53, 12, -2, 73]]],
     ['carpet', '양탄자 발소리', 'Carpet Step', 3, 'boot', 0.29, 2, [['cloth', 56, 1, -9], ['sole', 54, 0, -5, 84]]],
     ['land', '높은 곳에서 착지', 'Hard Landing', 3, 'boot', 0.78, 16, [['sole', 91, 0, -4, 47], ['sole', 80, 6, -5, 45], ['impact', 71, 3, -8, 59], ['pebbles', 49, 8, -4], ['cloth', 43, 21, 0]]],
     ['roll', '회피 구르기', 'Dodge Roll', 3, 'boot', 0.97, 9, [['cloth', 86, 0, -3, 75, -44], ['step', 65, 6, -5, 53], ['swoosh', 55, 14, -8, 78, 42], ['step', 73, 58, -2]]],
-    ['slide', '바닥 슬라이딩', 'Floor Slide', 3, 'boot', 0.92, 11, [['scrape', 81, 0, -4], ['step', 67, 0, 3, 26], ['grit', 48, 5, 2, 75]]],
-    ['ladder', '사다리 오르기', 'Ladder Climb', 3, 'woodbox', 0.89, 14, [['panel', 75, 0, 8, 45, -34], ['strain', 50, 3, 5, 43], ['panel', 77, 44, 7, 83, 33], ['cloth', 47, 34, 1]]],
-    ['rope', '밧줄 타기', 'Rope Swing', 3, 'bow', 1.05, 8, [['creak', 69, 0, 6, 78], ['swoosh', 82, 8, -2], ['twang', 42, 57, -3]]],
-    ['glide', '글라이더 펴기', 'Glider Deploy', 3, 'cloud', 1.26, 18, [['cloth', 86, 0, 0, 42], ['twang', 66, 12, 2, 42], ['wind', 72, 17, 4]]],
+    ['slide', '바닥 슬라이딩', 'Floor Slide', 3, 'boot', 0.92, 9, [['braid', 62, 0, -5, 77], ['sole', 66, 0, 2, 29], ['sand', 55, 5, -4, 71], ['cloth', 71, 8, -7, 76], ['draft', 38, 20, -4, 72]]],
+    ['ladder', '사다리 오르기', 'Ladder Climb', 3, 'woodbox', 0.89, 11, [['rung', 79, 0, -2, 28, -29], ['rung', 84, 32, 0, 42, 28], ['rung', 88, 65, 2, 94, -23], ['sole', 48, 1, -1, 21], ['sole', 55, 33, 0, 33], ['sole', 63, 66, 0, 85], ['strain', 29, 51, 3, 63]]],
+    ['rope', '밧줄 타기', 'Rope Swing', 3, 'bow', 1.05, 9, [['braid', 72, 0, -1, 29], ['cloth', 62, 2, 1, 41], ['strain', 48, 11, 4, 73], ['draft', 53, 28, -2], ['braid', 72, 42, -3, 60], ['joint', 39, 48, 1, 85]]],
+    ['glide', '글라이더 펴기', 'Glider Deploy', 3, 'cloud', 1.26, 12, [['cloth', 64, 0, 5, 34], ['canvas', 88, 9, 0, 47], ['braid', 47, 22, 9, 40, 27], ['draft', 72, 25, 3, 100], ['wind', 39, 39, 4]]],
     ['flap', '날개 퍼덕임', 'Wing Flap', 3, 'feather', 0.76, 21, [['cloth', 81, 0, -5, 51, -32], ['swoosh', 65, 2, -9, 66], ['cloth', 69, 42, -3, 86, 36]]],
-    ['horse', '말발굽 질주', 'Gallop', 3, 'boot', 1.17, 19, [['hoof', 76, 0, -3, 19, -29], ['hoof', 63, 8, 2, 18, 28], ['hoof', 85, 17, 1, 23, -12], ['hoof', 74, 42, -2, 32, 38], ['hoof', 66, 50, 3, 37, -22], ['hoof', 89, 60, 1, 56, 16], ['pebbles', 35, 11, -4]]],
+    ['horse', '말발굽 질주', 'Gallop', 3, 'boot', 1.17, 15, [['hoof', 71, 0, -3, 16, -29], ['hoof', 52, 8, 1, 17, 28], ['hoof', 88, 18, -1, 19, -12], ['hoof', 68, 42, -2, 27, 38], ['hoof', 56, 51, 2, 31, -22], ['hoof', 91, 61, 0, 48, 16], ['gravel', 44, 1, -3, 34], ['gravel', 54, 46, -4, 78]]],
     ['swim', '수영 팔 젓기', 'Swim Stroke', 3, 'wave', 1.26, 14, [['spray', 79, 0, -3, 57, -62], ['bubbles', 43, 11, -2, 60], ['spray', 77, 49, -2, 96, 58]]],
     ['dive', '잠수', 'Dive Underwater', 3, 'wave', 1.53, 27, [['spray', 80, 0, -4, 32], ['bubbles', 76, 17, -8], ['wind', 37, 17, -12], ['bubbles', 45, 52, 1, 87, 42]]],
     ['skate', '얼음 스케이트', 'Ice Skate', 3, 'ice', 0.82, 14, [['bladeSlide', 63, 0, 3, 61], ['scrape', 76, 0, 5, 72], ['powder', 46, 11, 0], ['ice', 31, 44, 3]]],
-    ['grapple', '갈고리 이동', 'Grappling Hook', 3, 'bow', 1.37, 18, [['twang', 79, 0, -1, 38], ['ratchet', 60, 6, 5, 36], ['steel', 82, 34, 0, 47], ['link', 62, 38, 3, 48], ['swoosh', 65, 46, 0]]],
-    ['bounce', '트램펄린 반동', 'Trampoline', 3, 'star', 0.72, 11, [['drum', 68, 0, 3, 42], ['twang', 74, 3, -4, 66], ['jump', 67, 7, -1]]],
+    ['grapple', '갈고리 이동', 'Grappling Hook', 3, 'bow', 1.37, 16, [['twang', 50, 0, 3, 21], ['draft', 50, 1, 8, 25], ['steelHit', 92, 24, 0, 44], ['latch', 62, 26, -2, 21], ['haul', 63, 29, 3, 73], ['draft', 78, 40, -3]]],
+    ['bounce', '트램펄린 반동', 'Trampoline', 3, 'star', 0.72, 10, [['canvas', 67, 0, -5, 33], ['sole', 68, 0, -3, 38], ['spring', 85, 11, -4, 84], ['spring', 59, 15, -5, 81, 34], ['jump', 38, 15, 2]]],
 
     // Environment and wildlife
-    ['brook', '계곡 시냇물', 'Babbling Brook', 4, 'wave', 5.0, 8, [['creek', 78], ['spray', 44, 0, 5], ['bubbles', 37, 0, 7]]],
-    ['waterfall', '폭포', 'Waterfall', 4, 'wave', 5.6, 21, [['cascade', 83], ['creek', 53, 0, -5], ['spray', 45, 0, 0]]],
+    ['brook', '계곡 시냇물', 'Babbling Brook', 4, 'wave', 5.0, 9, [['rill', 78], ['rill', 44, 0, -4, 100, -48], ['rill', 37, 0, 6, 100, 55]]],
+    ['waterfall', '폭포', 'Waterfall', 4, 'wave', 5.6, 19, [['cascade', 85], ['rill', 43, 0, -6], ['rill', 34, 0, 6, 100, -32], ['rumble', 28, 0, 2]]],
     ['cave', '동굴 낙수', 'Cave Drips', 4, 'drop', 6.0, 76, [['gust', 33, 0, -11], ['droplet', 75, 13, -4, 12, -24], ['droplet', 52, 47, 2, 16, 43], ['droplet', 45, 57, 3, 14, 21]]],
     ['storm', '천둥 번개', 'Storm Front', 4, 'cloud', 7.5, 35, [['rain', 55, 0, -3], ['report', 84, 19, -9, 27], ['boom', 87, 21, -9, 61], ['boom', 64, 29, -7, 71, -52], ['boom', 57, 43, -9, 84, 36], ['gust', 48]]],
-    ['snowstorm', '눈 덮인 고갯길', 'Snowy Pass', 4, 'ice', 4.9, 14, [['gust', 78, 0, 6], ['wind', 40, 0, 3], ['powder', 39, 17, 4, 56]]],
-    ['canopy', '나뭇잎 흔들림', 'Canopy Rustle', 4, 'leaf', 4.8, 7, [['wind', 48], ['grass', 56, 1, 2, 43, -46], ['paper', 34, 15, 2, 43, 29], ['grass', 61, 41, 4, 85, 47], ['grass', 42, 73, 2, 94, -15]]],
-    ['morning', '숲속 새소리', 'Forest Birds', 4, 'feather', 6.8, 25, [['wind', 43, 0, 2], ['bird', 60, 7, 0, 19, -64], ['bird', 47, 36, -4, 25, 46], ['bird', 53, 71, 2, 45, -36]]],
-    ['midnight', '밤의 귀뚜라미', 'Night Crickets', 4, 'leaf', 5.3, 9, [['cricket', 60, 0, -1], ['wind', 49, 0, -3]]],
-    ['owl', '부엉이 울음', 'Owl Call', 4, 'feather', 1.87, 38, [['owl', 66], ['wind', 15, 0, -3]]],
-    ['pond', '연못의 개구리', 'Frog Pond', 4, 'drop', 6.5, 17, [['cricket', 31, 0, -4], ['frog', 69, 9, -3, 10, -33], ['frog', 58, 39, 2, 17, 52], ['frog', 49, 61, 4, 19, 39], ['creek', 32, 0, 3]]],
-    ['swarm', '벌떼 접근', 'Bee Swarm', 4, 'leaf', 2.25, 11, [['buzz', 48, 0, 3, 95, -47, 1], ['buzz', 56, 11, 0, 96, 24, 1], ['buzz', 43, 19, -3, 87, 57, 1], ['buzz', 32, 40, 1, 93, -31, 1]]],
+    ['snowstorm', '눈 덮인 고갯길', 'Snowy Pass', 4, 'ice', 4.9, 14, [['gust', 66, 0, 7], ['wind', 44, 0, 4], ['powder', 58, 13, 4, 56], ['flurry', 54, 4, -4, 81, -52], ['flurry', 57, 38, -2, 99, 54]]],
+    ['canopy', '나뭇잎 흔들림', 'Canopy Rustle', 4, 'leaf', 4.8, 8, [['wind', 52], ['rustle', 67, 0, 1, 100, -39], ['rustle', 59, 18, -1, 97, 56], ['grass', 29, 61, 3, 71, 22]]],
+    ['morning', '숲속 새소리', 'Forest Birds', 4, 'feather', 6.8, 23, [['wind', 46, 0, 2], ['bird', 61, 5, 0, 16, -64], ['songbird', 38, 27, -4, 14, 55], ['songbird', 53, 43, 2, 26, 36], ['bird', 27, 63, 4, 27, -49], ['songbird', 47, 79, -2, 51, -24]]],
+    ['midnight', '밤의 귀뚜라미', 'Night Crickets', 4, 'leaf', 5.3, 9, [['insects', 48, 0, -1], ['wind', 56, 0, -3], ['rustle', 20, 28, 2, 87, 46]]],
+    ['owl', '부엉이 울음', 'Owl Call', 4, 'feather', 1.87, 38, [['owl', 68], ['wind', 22, 0, -3], ['draft', 31, 0, -8, 24], ['draft', 28, 35, -9, 71], ['owl', 19, 1, 1, 95, 21]]],
+    ['pond', '연못의 개구리', 'Frog Pond', 4, 'drop', 6.5, 18, [['insects', 32, 0, -3], ['frog', 68, 8, -3, 9, -33], ['frog', 58, 36, 0, 13, 52], ['frog', 51, 52, 5, 17, 39], ['frog', 61, 73, -4, 38, -27], ['rill', 27, 0, 1]]],
+    ['swarm', '벌떼 접근', 'Bee Swarm', 4, 'leaf', 2.25, 7, [['wingbeat', 66, 0, 3, 97, -47], ['wingbeat', 47, 11, -2, 95, 24], ['wingbeat', 45, 23, -1, 89, 57], ['buzz', 36, 38, 2, 88, -31, 1]]],
     ['crow', '까마귀 울음', 'Crow Call', 4, 'feather', 1.29, 27, [['caw', 75, 0, 0, 35], ['caw', 68, 48, -2, 63, 11], ['wind', 16, 0, 0]]],
-    ['rockfall', '낙석', 'Rockfall', 4, 'axe', 2.63, 38, [['debris', 74, 0, -10], ['stone', 73, 12, -4, 34, -38], ['stone', 69, 28, 4, 36, 47], ['report', 51, 34, -12, 37], ['stone', 54, 68, 0], ['pebbles', 62, 28, -6]]],
+    ['rockfall', '낙석', 'Rockfall', 4, 'axe', 2.63, 35, [['rumble', 78, 0, -2], ['gravel', 61, 0, -6, 79], ['boulder', 78, 12, -3, 38, -36], ['boulder', 68, 24, 1, 26, 38], ['boulder', 98, 41, -8, 64, 7], ['boulder', 64, 65, 2, 62, 47], ['gravel', 52, 49, -3, 93]]],
     ['grotto', '수중 동굴', 'Underwater Grotto', 4, 'wave', 6.0, 51, [['wind', 35, 0, -12], ['bubbles', 56, 0, -5], ['bubbles', 64, 0, 6, 92, -34], ['droplet', 37, 61, -11, 24, 42]]],
     ['lava', '용암 지대', 'Lava Pool', 4, 'fire', 6.4, 18, [['logfire', 57, 0, -9], ['bubbles', 77, 0, -15], ['bubbles', 61, 0, -12, 98, 21], ['steam', 37, 37, -9]]],
     ['geyser', '간헐천 분출', 'Geyser', 4, 'cloud', 2.83, 17, [['boom', 59, 0, -6, 47], ['steam', 80, 9, -5], ['cascade', 81, 8, -3, 63], ['spray', 69, 23, 3]]],
     ['icicle', '고드름 낙하', 'Falling Icicle', 4, 'ice', 1.28, 23, [['whistle', 43, 0, 6, 44, 0, 1], ['glass', 74, 35, 3], ['ice', 75, 37, -2, 94]]],
     ['chimes', '바람에 흔들리는 풍경', 'Wind Chimes', 4, 'bell', 5.8, 43, [['wind', 30], ['glass', 65, 8, -3, 35, -36], ['bell', 57, 22, 9, 58, 17], ['glass', 52, 47, 4, 63, 52], ['bowl', 47, 65, 7]]],
     ['hollow', '폐허의 메아리', 'Ruins Echo', 4, 'cloud', 3.35, 64, [['stone', 79, 0, -3, 25], ['stone', 44, 19, -4, 31, 56], ['stone', 28, 37, -6, 41, -58], ['wind', 27, 0, -8]]],
-    ['sandstorm', '모래 폭풍', 'Sandstorm', 4, 'cloud', 5.7, 13, [['gust', 71, 0, -5], ['sand', 68, 0, 4, 97, -37], ['sand', 61, 27, 1, 94, 54], ['scrape', 42, 21, 7]]],
+    ['sandstorm', '모래 폭풍', 'Sandstorm', 4, 'cloud', 5.7, 13, [['gust', 68, 0, -5], ['flurry', 72, 0, 3, 100, -42], ['sand', 59, 11, 0, 93, 54], ['flurry', 61, 13, -2, 97, 39]]],
 
     // Sci-fi
     ['radar', '레이더 탐지', 'Radar Ping', 5, 'radar', 1.75, 19, [['sonar', 77], ['tick', 39, 0, 4, 11]]],
-    ['scan', '생체 스캔', 'Biometric Scan', 5, 'radar', 1.14, 15, [['servo', 48, 0, 2, 79], ['vector', 65, 0, 0, 76, 0, 0, 437, 1692], ['up', 47, 67, 5]]],
+    ['scan', '생체 스캔', 'Biometric Scan', 5, 'radar', 1.14, 11, [['sine', 48, 0, 0, 11, 0, 0, 871, 910], ['sine', 52, 20, 0, 14, 0, 0, 913, 953], ['sine', 49, 40, 0, 19, 0, 0, 955, 994], ['vector', 31, 1, 0, 63, 0, 0, 314, 521], ['up', 65, 66, 4]]],
     ['alarm', '기지 비상 사이렌', 'Base Siren', 5, 'bolt', 2.17, 32, [['siren', 54], ['hum', 36, 0, -2]]],
     ['beacon', '구조 신호', 'Distress Beacon', 5, 'radar', 2.32, 8, [['distress', 56], ['squelch', 14]]],
     ['radio', '무전기 잡음', 'Radio Squelch', 5, 'radar', 0.74, 5, [['tick', 64, 0, 1, 14], ['squelch', 83, 4, -2, 89], ['noise', 26, 4, 0, 85, 0, 0, 3460, 2648], ['tick', 63, 87, -4]]],
     ['bootup', '로봇 기동', 'Robot Startup', 5, 'bot', 1.71, 13, [['motor', 64, 0, 0, 76], ['servo', 63, 13, -3, 51], ['up', 51, 45, -4], ['chime', 48, 62, 4]]],
     ['shutdown', '시스템 종료', 'Power Down', 5, 'bot', 1.27, 18, [['down', 42, 0, -2, 44], ['motor', 58, 8, 0, 81, 0, 1], ['tick', 48, 82, -7]]],
-    ['airlock', '에어록 해제', 'Airlock Release', 5, 'door', 1.93, 26, [['steel', 56, 0, -10, 25], ['servo', 76, 4, -7, 55], ['steam', 79, 19, -3], ['tick', 69, 76, -6]]],
+    ['airlock', '에어록 해제', 'Airlock Release', 5, 'door', 1.93, 22, [['latch', 61, 0, -8, 21, -37], ['drive', 48, 3, -3, 54], ['steam', 85, 18, -3], ['latch', 82, 69, -7, 79, 37], ['steelHit', 58, 78, -9]]],
     ['thruster', '제트 추진', 'Jet Boost', 5, 'fire', 1.53, 17, [['motor', 59, 0, 2], ['report', 69, 5, -4, 48], ['fire', 81, 6, -6], ['steam', 82, 14, -6]]],
-    ['hovercraft', '호버 바이크', 'Hover Bike', 5, 'bot', 4.43, 8, [['hum', 72, 0, 4], ['buzz', 59, 0, -7], ['wind', 64, 0, 2]]],
-    ['turret', '포탑 회전', 'Turret Rotation', 5, 'gun', 1.12, 12, [['servo', 56, 0, -6, 79], ['ratchet', 58, 4, -7, 85], ['steelHit', 69, 76, -6], ['latch', 48, 79, -6]]],
+    ['hovercraft', '호버 바이크', 'Hover Bike', 5, 'bot', 4.43, 9, [['drive', 74, 0, 4], ['hum', 55, 0, 1], ['wind', 65, 0, 2], ['draft', 49, 16, 1, 69]]],
+    ['turret', '포탑 회전', 'Turret Rotation', 5, 'gun', 1.12, 11, [['drive', 69, 0, -3, 79], ['haul', 49, 6, -9, 70], ['rail', 46, 2, -7, 82], ['steelHit', 74, 76, -6], ['latch', 63, 78, -7]]],
     ['plasma', '플라스마 구체', 'Plasma Orb', 5, 'crystal', 0.96, 24, [['bubble', 70, 0, -8, 46], ['zap', 65, 2, 3, 70], ['laser', 81, 24, -7]]],
-    ['railgun', '레일건 발사', 'Railgun', 5, 'gun', 1.45, 35, [['power', 65, 0, -6, 39], ['zap', 69, 22, 7, 39], ['laser', 87, 32, -5], ['boom', 79, 33, -6]]],
-    ['tesla', '테슬라 코일', 'Tesla Coil', 5, 'bolt', 1.31, 20, [['hum', 50, 0, 7], ['zap', 83, 3, -1, 54, -41], ['glitch', 68, 37, 3, 76, 43]]],
+    ['railgun', '레일건 발사', 'Railgun', 5, 'gun', 1.45, 33, [['power', 65, 0, -6, 38], ['arc', 52, 20, 5, 23], ['shot', 96, 32, 1, 62], ['laser', 65, 32, -4], ['boom', 91, 33, -6]]],
+    ['tesla', '테슬라 코일', 'Tesla Coil', 5, 'bolt', 1.31, 16, [['hum', 39, 0, 7], ['arc', 88, 2, 0, 88, -36], ['arc', 69, 26, 5, 88, 43], ['arc', 66, 77, -4, 61]]],
     ['scramble', '신호 교란', 'Signal Jam', 5, 'bot', 0.76, 9, [['glitch', 81, 0, 3], ['buzz', 49, 0, -5, 84], ['vector', 49, 13, 0, 69, 0, 0, 974, 72]]],
-    ['drone', '정찰 드론 통과', 'Drone Flyby', 5, 'bot', 2.08, 22, [['motor', 51, 0, 4, 81, -48], ['buzz', 48, 3, 6, 81, -36, 1], ['bladeAir', 68, 4, -5, 96], ['servo', 42, 32, 2, 83, 63], ['motor', 47, 43, 0, 99, 53, 1]]],
-    ['mech', '로봇 관절 구동', 'Mech Joint', 5, 'bot', 0.98, 14, [['link', 51, 0, -6, 41], ['servo', 78, 3, -5, 61], ['impact', 83, 54, -3], ['steel', 54, 56, -8]]],
+    ['drone', '정찰 드론 통과', 'Drone Flyby', 5, 'bot', 2.08, 17, [['drive', 57, 0, 11, 77, -48], ['buzz', 43, 3, 5, 80, -34, 1], ['bladeAir', 64, 4, -5, 96], ['drive', 54, 43, 6, 99, 53, 1], ['buzz', 34, 39, 3, 93, 42]]],
+    ['mech', '로봇 관절 구동', 'Mech Joint', 5, 'bot', 0.98, 14, [['latch', 63, 0, -3, 23], ['drive', 77, 6, 6, 57], ['servo', 45, 11, -9, 42], ['rail', 50, 14, -1, 51], ['impact', 78, 61, -4, 54], ['steelHit', 64, 62, -8]]],
     ['hyperspace', '초공간 진입', 'Hyperspace', 5, 'star', 2.61, 45, [['vector', 55, 0, 0, 63, 0, 0, 57, 1968], ['wind', 45, 0, 5, 64, 0, 1], ['bass', 73, 58, -4], ['laser', 43, 61, -7]]],
     ['datacrash', '시스템 오류', 'System Crash', 5, 'bolt', 1.18, 7, [['blip', 60, 0, -4, 19], ['glitch', 70, 6, 0, 85], ['square', 46, 33, 0, 54, 0, 0, 214, 46], ['crack', 57, 74, 7]]],
-    ['nanobots', '나노봇 조립', 'Nanobot Assembly', 5, 'bot', 1.44, 20, [['ratchet', 70, 0, 7, 58, -43], ['glitch', 55, 2, 8, 69, 39], ['servo', 58, 21, 5, 74], ['tick', 79, 71, 6]]],
+    ['nanobots', '나노봇 조립', 'Nanobot Assembly', 5, 'bot', 1.44, 12, [['micro', 74, 0, 5, 85, -54], ['micro', 63, 7, 9, 79, 56], ['arc', 26, 4, 8, 71], ['latch', 77, 74, 9, 74], ['tick', 56, 84, 9, 53]]],
 
     // Objects and interactions
-    ['wooddoor', '나무문 열기', 'Open Wooden Door', 6, 'door', 1.44, 15, [['latch', 83, 0, -2, 23, -8], ['panel', 62, 9, 1, 30], ['strain', 74, 12, 0, 94, -9], ['pivot', 73, 17, 0, 88, 18], ['panel', 34, 83, -4]]],
+    ['wooddoor', '나무문 열기', 'Open Wooden Door', 6, 'door', 1.44, 13, [['latch', 83, 0, -2, 23, -8], ['panel', 62, 9, 1, 30], ['strain', 63, 12, -3, 93, -9], ['joint', 59, 15, -4, 91, 13], ['panel', 36, 83, -4]]],
     ['doorslam', '문 쾅 닫기', 'Door Slam', 6, 'door', 0.88, 24, [['panel', 99, 19, -3], ['swoosh', 44, 0, -9, 35], ['strain', 42, 1, -2, 24], ['impact', 75, 20, -7, 64], ['latch', 58, 21, -5, 26, 18]]],
-    ['gate', '철문 들어 올리기', 'Raise Portcullis', 6, 'door', 2.37, 34, [['latch', 80, 0, -10, 13], ['link', 78, 4, -8, 85], ['ratchet', 71, 6, -11, 84], ['scrape', 67, 7, -8, 79], ['steelHit', 95, 79, -11], ['steel', 56, 79, -9]]],
+    ['gate', '철문 들어 올리기', 'Raise Portcullis', 6, 'door', 2.37, 26, [['latch', 66, 0, -9, 13], ['haul', 69, 4, -5, 80], ['rail', 82, 6, -8, 79], ['rumble', 45, 10, -1, 78], ['steelHit', 99, 81, -11], ['impact', 82, 81, -7]]],
     ['key', '열쇠 돌리기', 'Turn Key', 6, 'key', 0.69, 9, [['link', 49, 0, 7, 46], ['tick', 60, 16, -2, 22], ['scrape', 50, 18, 4, 38], ['latch', 86, 47, 1, 89]]],
     ['lockpick', '자물쇠 따기', 'Pick Lock', 6, 'key', 1.15, 7, [['tick', 58, 0, 4, 18], ['tick', 53, 17, -1, 19], ['scrape', 41, 24, 8, 34], ['tick', 66, 50, 5, 19], ['latch', 83, 68, 3]]],
-    ['lever', '레버 당기기', 'Pull Lever', 6, 'key', 0.78, 16, [['hinge', 49, 0, -8, 65], ['ratchet', 62, 1, -9, 68], ['wood', 87, 57, -4], ['tick', 67, 62, -4]]],
+    ['lever', '레버 당기기', 'Pull Lever', 6, 'key', 0.78, 12, [['joint', 52, 0, -7, 56], ['rail', 48, 1, -6, 61], ['latch', 77, 48, -5, 69], ['rung', 71, 56, -5, 73], ['pin', 39, 63, -4, 76]]],
     ['buttonplate', '압력판 작동', 'Pressure Plate', 6, 'woodbox', 0.56, 21, [['stone', 76, 0, -1, 67], ['scrape', 49, 4, -9, 72], ['click', 69, 41, -6]]],
     ['trap', '덫 닫히기', 'Trap Snap', 6, 'fang', 0.57, 19, [['twang', 55, 0, -2, 42], ['steel', 84, 9, -3], ['impact', 83, 12, 2]]],
     ['anvil', '모루 망치질', 'Anvil Hammer', 6, 'axe', 1.12, 23, [['steelHit', 94, 0, -4, 39], ['steel', 75, 1, 4], ['bladeRing', 54, 1, -5], ['impact', 61, 0, 1, 31]]],
     ['forge', '담금질', 'Quench Blade', 6, 'fire', 1.67, 17, [['steel', 46, 0, 2, 37], ['spray', 71, 3, 4, 51], ['steam', 93, 4, 3], ['bubbles', 45, 9, 5, 77]]],
-    ['mine', '곡괭이 채굴', 'Pickaxe Mining', 6, 'axe', 0.74, 27, [['stone', 90, 0, 1, 42], ['steelHit', 65, 1, -3, 36], ['bladeRing', 42, 1, -3], ['pebbles', 77, 9, -1]]],
-    ['saw', '톱질', 'Saw Wood', 6, 'woodbox', 1.15, 7, [['scrape', 76, 0, 1, 43, -26], ['bladeSlide', 58, 3, -8, 39], ['strain', 46, 5, 9, 43], ['scrape', 84, 48, -2, 92, 28], ['bladeSlide', 69, 48, -6, 91, 23, 1], ['strain', 53, 51, 7, 88]]],
+    ['mine', '곡괭이 채굴', 'Pickaxe Mining', 6, 'axe', 0.74, 24, [['boulder', 75, 1, 4, 54], ['steelHit', 86, 0, -1, 42], ['bladeRing', 52, 1, -2], ['gravel', 75, 12, 1], ['split', 46, 4, 7, 41]]],
+    ['saw', '톱질', 'Saw Wood', 6, 'woodbox', 1.15, 6, [['teeth', 87, 0, -2, 47, -22], ['teeth', 78, 49, 2, 95, 24, 1], ['strain', 31, 2, -3, 94]]],
     ['breakjar', '도자기 깨짐', 'Pottery Break', 6, 'potion', 0.86, 16, [['stone', 75, 0, 5, 26], ['crack', 72, 0, -1, 55], ['debris', 87, 4, 0], ['pebbles', 41, 9, 1]]],
     ['window', '유리창 파손', 'Window Smash', 6, 'ice', 1.21, 21, [['crack', 92, 0, 4, 36], ['shards', 94, 2, 1], ['glass', 53, 0, 6, 26], ['shards', 57, 36, 5, 89, 31]]],
     ['page', '책장 넘기기', 'Page Turn', 6, 'book', 0.57, 4, [['paper', 77, 0, 3], ['cloth', 42, 12, 6, 71, -34]]],
     ['stamp', '도장 찍기', 'Stamp Paper', 6, 'book', 0.32, 7, [['wood', 87, 0, 3, 66], ['paper', 55, 3, 2, 59], ['step', 42, 14, 9]]],
     ['scissors', '가위질', 'Scissors Snip', 6, 'sword', 0.38, 6, [['bladeSlide', 71, 0, 6, 41], ['steelHit', 88, 36, 8, 49], ['tick', 48, 43, 6, 41]]],
-    ['clockwork', '시계 초침', 'Clock Tick Tock', 6, 'clock', 2.0, 11, [['tick', 75, 0, 0, 29], ['wood', 37, 0, 7, 25], ['tick', 67, 50, -4, 48], ['wood', 42, 50, 2, 52]]],
+    ['clockwork', '시계 초침', 'Clock Tick Tock', 6, 'clock', 2.0, 7, [['tick', 42, 0, 6, 8], ['pin', 73, 0, 2, 22], ['tick', 37, 50, -1, 16], ['pin', 65, 50, -3, 39]]],
     ['dice', '주사위 굴리기', 'Roll Dice', 6, 'woodbox', 0.96, 12, [['die', 78, 0, 1, 19, -41], ['panel', 37, 0, 9, 37], ['die', 74, 19, -1, 21, -26], ['die', 69, 36, 1, 27, -5], ['die', 61, 49, 0, 26, 9], ['die', 58, 59, -2, 39, 24], ['die', 47, 67, 1, 41, 36], ['die', 34, 73, 0, 57, 44]]],
-    ['fishing', '낚싯대 던지기', 'Cast Fishing Line', 6, 'drop', 1.53, 18, [['bladeAir', 63, 0, 3, 48], ['ratchet', 41, 9, 8, 34], ['spray', 68, 51, 4, 50], ['droplet', 57, 55, -5, 49]]],
+    ['fishing', '낚싯대 던지기', 'Cast Fishing Line', 6, 'drop', 1.53, 13, [['bladeAir', 63, 0, 3, 48], ['ratchet', 42, 9, 8, 34], ['spray', 69, 51, 5, 54], ['droplet', 35, 55, 1, 39], ['rill', 25, 56, 3, 94]]],
 
     // Music and arcade
     ['kick', '킥 드럼', 'Kick Drum', 7, 'drum', 0.49, 4, [['bass', 89, 0, -2], ['drum', 56, 0, -5, 72], ['tick', 32, 0, -5, 23]]],
@@ -339,15 +372,15 @@ const GameSFX = (() => {
     ['hatopen', '오픈 하이햇', 'Open Hi-Hat', 7, 'drum', 0.62, 19, [['hat', 71], ['steel', 30, 0, 9, 58]]],
     ['cymbal', '심벌 크래시', 'Cymbal Crash', 7, 'drum', 1.96, 36, [['cymbal', 76], ['hat', 53, 0, -3, 47], ['steelHit', 38, 0, 9, 23]]],
     ['drumroll', '드럼 롤', 'Drum Roll', 7, 'drum', 1.1, 19, [['roll', 87, 0, 0, 85], ['snare', 92, 78, 0], ['cymbal', 44, 79, 4]]],
-    ['audience', '관객 박수', 'Applause', 7, 'heart', 2.05, 34, [['applause', 86], ['clap', 39, 7, 1, 33, -48], ['clap', 40, 46, -2, 53, 36], ['clap', 34, 68, 3, 61, -27]]],
+    ['audience', '관객 박수', 'Applause', 7, 'heart', 2.05, 48, [['applause', 42, 0, -1], ['palm', 75, 1, 1, 92, -48], ['palm', 78, 14, -3, 82, 38], ['palm', 56, 8, 2, 78, -19], ['palm', 59, 25, -1, 72, 63]]],
     ['gongsignal', '징 신호', 'Gong Signal', 7, 'bell', 2.86, 39, [['gong', 84], ['drum', 48, 0, -5, 44]]],
-    ['church', '종탑의 종', 'Tower Bell', 7, 'bell', 3.28, 52, [['bell', 79, 0, -12], ['gong', 45, 0, 1], ['bell', 67, 39, -5]]],
-    ['musicbox', '오르골', 'Music Box', 7, 'harp', 2.16, 29, [['mallet', 72, 0, 7, 49], ['tick', 29, 0, 4, 64], ['mallet', 68, 14, 12, 58], ['mallet', 64, 28, 11, 68], ['mallet', 72, 42, 7, 67], ['mallet', 67, 56, 4]]],
+    ['church', '종탑의 종', 'Tower Bell', 7, 'bell', 3.28, 51, [['chimeBell', 79, 0, -11], ['gong', 32, 0, 1], ['chimeBell', 74, 39, -11], ['chimeBell', 43, 39, -4, 96, 26]]],
+    ['musicbox', '오르골', 'Music Box', 7, 'harp', 2.16, 21, [['comb', 72, 0, 7, 49], ['pin', 19, 0, 4, 21], ['comb', 68, 14, 12, 58], ['comb', 64, 28, 11, 68], ['comb', 72, 42, 7, 67], ['comb', 67, 56, 4], ['micro', 13, 0, -7, 77]]],
     ['harp', '하프 글리산도', 'Harp Glissando', 7, 'harp', 1.75, 36, [['pluck', 75, 0, 0, 66, -45], ['pluck', 72, 5, 2, 70, -33], ['pluck', 73, 10, 4, 75, -20], ['pluck', 72, 15, 7, 77], ['pluck', 74, 20, 9, 83, 18], ['pluck', 76, 25, 12, 89, 31], ['pluck', 79, 30, 16, 97, 44]]],
     ['flutecall', '피리 신호', 'Flute Call', 7, 'harp', 1.36, 27, [['flute', 50, 0, 2, 26], ['flute', 50, 20, 5, 34], ['flute', 57, 41, 9]]],
-    ['fanfare', '승리 팡파르', 'Victory Fanfare', 7, 'star', 1.95, 34, [['brass', 71, 0, 0, 27], ['brass', 70, 18, 4, 29], ['brass', 78, 36, 7], ['drum', 63, 36, 0, 68], ['hat', 47, 36, -6]]],
+    ['fanfare', '승리 팡파르', 'Victory Fanfare', 7, 'star', 1.95, 31, [['brass', 72, 0, 0, 23], ['brass', 71, 18, 4, 28], ['brass', 76, 36, 7], ['drum', 57, 36, 0, 53], ['cymbal', 39, 36, -4], ['brass', 47, 36, 0, 88, -38], ['brass', 46, 37, 4, 84, 36], ['draft', 31, 31, 3, 63]]],
     ['march', '행진 신호', 'March Cadence', 7, 'drum', 1.36, 22, [['drum', 72, 0, 0, 45], ['snare', 70, 22, 2, 28], ['snare', 61, 32, 3, 36], ['drum', 83, 45, -2, 52], ['snare', 75, 67, 0]]],
-    ['ready', '라운드 시작', 'Round Start', 7, 'bell', 0.94, 21, [['bell', 78, 0, -3, 71], ['bell', 76, 18, -3], ['steel', 44, 19, 3]]],
+    ['ready', '라운드 시작', 'Round Start', 7, 'bell', 0.94, 22, [['chimeBell', 76, 0, 5, 69], ['chimeBell', 82, 28, 5], ['pin', 46, 28, -1, 29]]],
     ['extra', '목숨 추가', 'Extra Life', 7, 'heart', 0.83, 8, [['chip', 47, 0, 0, 23], ['chip', 45, 16, 7, 26], ['chip', 50, 33, 12, 38], ['chip', 45, 51, 7, 48], ['chip', 49, 68, 12]]],
     ['score', '점수 누적', 'Score Tally', 7, 'coin', 0.73, 7, [['blip', 71, 0, -7, 25], ['blip', 70, 16, -3, 30], ['blip', 66, 32, 0, 34], ['blip', 69, 48, 4, 40], ['mallet', 72, 64, 7]]],
     ['miss', '아케이드 실수', 'Arcade Miss', 7, 'cursor', 0.58, 4, [['square', 47, 0, 0, 46, 0, 0, 712, 348], ['triangle', 50, 41, 0, 83, 0, 0, 349, 88]]],
@@ -658,6 +691,571 @@ const GameSFX = (() => {
     ]
 
     switch (k) {
+      case 'teeth':
+      case 'rail':
+      case 'braid':
+      case 'tension': {
+        // Use the travel speed to space individual catches. A saw bites
+        // hardest mid-stroke. A string tightens until it stops moving.
+        const saw = k === 'teeth',
+          iron = k === 'rail',
+          bow = k === 'tension'
+        const force = new Float32Array(n)
+        let cycle = 1,
+          step = 1,
+          load = 0
+        const hz = saw ? 226 : iron ? 62 : bow ? 87 : 117
+        for (let i = 0; i < n; i++) {
+          const u = i / n
+          const speed = bow ? 0.35 + 0.75 * u : 0.22 + 0.78 * Math.sin(Math.PI * u)
+          const env = Math.min(1, 18 * u, (1 - u) * 12)
+          const stress = bow ? 0.14 + 0.86 * u : saw ? 0.41 + 0.59 * speed : 0.12 + 0.88 * speed
+          const body = stress * env * (0.83 + 0.17 * Math.sin(26 * u) + load)
+          cycle += (speed * hz * pitch) / RATE
+          if (cycle >= step) {
+            cycle -= step
+            step = saw ? 0.82 + 0.36 * rnd() : 0.42 + 1.17 * rnd()
+            load = rnd() * 0.38 - 0.19
+            force[i] = body * (0.62 + rnd())
+          } else force[i] = (rnd() - 0.5) * body * (saw ? 0.53 : iron ? 0.31 : bow ? 0.14 : 0.46)
+        }
+        if (saw) {
+          resonate(force, 0.85, [
+            [224, 0.11, 6],
+            [436, 0.13, 5],
+            [888, 0.14, 4],
+            [1630, 0.21, 2],
+            [2530, 0.21, 1.7],
+            [4167, 0.13, 1.2],
+          ])
+          noise(0.04, 840, 9300, 0.73, 0.58, 0.29, 0, 0.86)
+        } else if (iron) {
+          resonate(force, 0.25, [
+            [82, 0.31, 32],
+            [147, 0.23, 23],
+            [257, 0.19, 15],
+            [411, 0.21, 26],
+            [691, 0.13, 12],
+            [1263, 0.09, 17],
+            [2120, 0.08, 12],
+            [3311, 0.04, 8],
+          ])
+          noise(0.03, 230, 4600, 0.72, 1.4, 0.17, 0, 0.93)
+        } else {
+          resonate(force, 0.47, [
+            [243, 0.18, 5],
+            [486, 0.15, 6],
+            [821, 0.17, 4],
+            [1125, 0.16, 3],
+            [2086, 0.16, 2],
+            [3448, 0.09, 2],
+          ])
+          if (bow) {
+            // The vibrating length shrinks as the string is drawn.
+            let phase = 0
+            add(0, 1, 0.42, 3, 0.21, 0, (u) => {
+              phase += (TAU * (147 + 193 * u ** 1.5) * pitch) / RATE
+              return (
+                u *
+                (0.69 + 0.26 * Math.sin(26 * u)) *
+                Math.sin(phase) *
+                (1 + 0.34 * Math.sin(phase * 2))
+              )
+            })
+            noise(0.51, 370, 1800, 0.29, 0.36, 0.32)
+          } else {
+            for (let i = 0; i < 9; i++)
+              noise(i * 0.098, 550, 4000, 1.12, 0.037, 0.014, rnd() - 0.5, 0.13)
+          }
+        }
+        break
+      }
+      case 'haul':
+      case 'micro': {
+        const fine = k === 'micro',
+          seconds = n / RATE
+        const force = new Float32Array(n)
+        // Interleaved impacts as each link clears the previous one.
+        for (let at = 0; at < 0.92; ) {
+          const dt = ((fine ? 0.021 : 0.072) * (0.8 + 0.41 * rnd())) / seconds
+          const strength = fine
+            ? 0.42 + 0.58 * Math.sin(17 * at) ** 2
+            : 0.84 + 0.16 * Math.cos(at * 27)
+          tap(force, at, strength, 1)
+          tap(force, at + dt * 0.32, strength * 0.54, 0.67)
+          if (fine && rnd() < 0.22) at += dt * 2.4
+          at += dt
+        }
+        resonate(
+          force,
+          0.85,
+          fine
+            ? [
+                [1130, 0.36, 3],
+                [2781, 0.44, 4],
+                [4268, 0.4, 2],
+                [6810, 0.23, 2],
+              ]
+            : [
+                [253, 0.28, 16],
+                [594, 0.23, 9],
+                [1062, 0.28, 13],
+                [1594, 0.39, 28],
+                [2387, 0.28, 21],
+                [2981, 0.2, 13],
+                [4683, 0.24, 12],
+              ],
+        )
+        if (fine)
+          for (let j = 0; j < 5; j++) {
+            const at = j * 0.167 + rnd() * 0.05
+            tone(at, 2520 + rnd() * 1100, 0.42, 0.019, 370, 0.021, rnd() - 0.5, 0.003, 0.064)
+            noise(at, 1650, 8000, 0.79, 0.025, 0.017, rnd() - 0.5, 0.08)
+          }
+        break
+      }
+      case 'rung': {
+        const force = new Float32Array(n)
+        tap(force, 0.018, 0.81, 3.2)
+        tap(force, 0.103, 0.57, 4.2)
+        resonate(force, 0.34, [
+          [131, 0.56, 21],
+          [233, 0.64, 13],
+          [375, 0.36, 11],
+          [659, 0.48, 12],
+          [1186, 0.29, 9],
+          [2157, 0.23, 4],
+        ])
+        noise(0, 150, 1860, 1.54, 0.061, 0.009)
+        noise(0.081, 57, 350, 1.96, 0.119, 0.012)
+        noise(0.24, 610, 3120, 0.49, 0.15, 0.044)
+        break
+      }
+      case 'spike': {
+        noise(0, 145, 1640, 0.72, 0.063)
+        noise(0.04, 800, 7800, 0.9, 0.163, 0.071)
+        tone(0.02, 2230, 0.71, 0.113, -1910, 0.105, 0, 0.045, 0.42)
+        tone(0.06, 3940, 0.22, 0.21, -2960, 0.106, 0.21, 0.041, 0.5)
+        noise(0.32, 1900, 8400, 0.7, 0.057)
+        break
+      }
+      case 'gravel': {
+        // Keep each scrape and dry click short, even in a long rockslide.
+        const seconds = n / RATE
+        many(32 + 87 * seconds, (u, v, p, j) => {
+          const at = j ? u ** 1.43 * 0.94 : 0
+          const grit = 0.46 + 0.54 * Math.sin(at * 12 + 0.7) ** 2
+          const gain = (1 - 0.68 * at) * (0.23 + rnd() ** 2) * grit
+          const d = Math.min(0.08, (0.002 + v * 0.005) / seconds)
+          noise(at, 350, 2150 + v * 5200, gain * 1.5, d, 0.09 * d, p, 5 * d)
+          noise(at, 143, 810, gain * 0.94, d * 1.6, 0.2 * d, p * 0.6, 6 * d)
+          tone(at, 710 + v * 1980, gain * 0.29, d * 0.6, 0, d, p, 0.05 * d, 3 * d)
+          if (v > 0.55) noise(at + d * 2.7, 570, 4770, gain * 0.66, d * 0.68, 0.12 * d, p, 4 * d)
+        })
+        noise(0, 170, 1740, 0.52, 0.33, 0.046)
+        break
+      }
+      case 'boulder': {
+        // A compressed low impact, a cluster of fractures, then a short skid.
+        noise(0, 38, 360, 2.7, 0.133, 0.004)
+        noise(0.006, 156, 1570, 1.84, 0.063)
+        noise(0, 1220, 8700, 1.6, 0.017)
+        tone(0.004, 69, 0.83, 0.06, 46, 0.019)
+        many(27, (u, v, p) => {
+          const t = 0.007 + u ** 2 * 0.74
+          const a = (1 - t) * (0.24 + v)
+          noise(t, 68, 527, a, 0.041, 0.003, p, 0.16)
+          noise(t, 439, 4865, 1.24 * a, 0.011, 0.0004, p, 0.047)
+        })
+        noise(0.1, 87, 820, 0.81, 0.265, 0.067)
+        break
+      }
+      case 'rumble': {
+        for (const side of [-0.46, 0.46]) {
+          noise(0, 26, 135, 0.9, 2.4, 0.041, side)
+          noise(0.02, 81, 368, 0.42, 1.3, 0.082, side)
+        }
+        many(19, (t, v, p) => noise(t * 0.87, 38, 180 + 174 * v, 0.74 * v, 0.066, 0.014, p, 0.23))
+        break
+      }
+      case 'shot': {
+        // Separate pressure fronts with fixed-length early reflections.
+        // Longer layers expose more of the tail without stretching the blast.
+        const dt = RATE / n
+        for (const [t, level, pan] of [
+          [0, 1, 0],
+          [0.016, 0.31, -0.4],
+          [0.031, 0.21, 0.56],
+          [0.064, 0.105, -0.23],
+          [0.13, 0.067, 0.55],
+        ]) {
+          noise(t * dt, 60, 492, level * 2.8, 0.026 * dt, 0.0012 * dt, pan, 0.123 * dt)
+          noise(t * dt, 387, 4900, level * 2.1, 0.013 * dt, 0.0006 * dt, pan, 0.07 * dt)
+          noise(t * dt, 2200, 14000, level * 1.61, 0.006 * dt, 0.0003 * dt, pan, 0.032 * dt)
+        }
+        tone(0.003 * dt, 104, 1.31, 0.022 * dt, 74, 0.006 * dt)
+        noise(0.041 * dt, 94, 1840, 0.34, 0.082 * dt, 0.012 * dt)
+        break
+      }
+      case 'split': {
+        const force = new Float32Array(n)
+        tap(force, 0, 1.2, 1.1)
+        // A wedge opens the log, then individual fibres tear away.
+        for (let j = 0; j < 48; j++) {
+          const u = rnd() ** 1.8
+          tap(force, 0.019 + u * 0.62, (0.28 + rnd() * 0.7) * (1 - u * 0.72), 0.45 + 1.7 * rnd())
+        }
+        resonate(force, 0.84, [
+          [173, 0.38, 15],
+          [327, 0.57, 8],
+          [713, 0.48, 5],
+          [1156, 0.39, 5],
+          [1891, 0.35, 4],
+          [3286, 0.28, 3],
+        ])
+        noise(0, 250, 3400, 2.42, 0.037)
+        noise(0.04, 1620, 11600, 1.6, 0.057)
+        noise(0.21, 320, 3920, 0.83, 0.104, 0.037)
+        break
+      }
+      case 'canvas': {
+        // Fluttering cloth becomes taut in a single broad snap.
+        for (let j = 0; j < 6; j++) {
+          const t = j * 0.072,
+            g = 0.36 + 0.1 * j
+          noise(t, 96, 660, g, 0.057, 0.018, rnd() - 0.5, 0.16)
+          noise(t, 980, 5330, 0.66 * g, 0.034, 0.009, rnd() - 0.5, 0.14)
+        }
+        noise(0.43, 60, 477, 1.63, 0.116, 0.005)
+        noise(0.43, 542, 6900, 1.29, 0.058, 0.003)
+        noise(0.52, 157, 2490, 0.79, 0.14, 0.025)
+        break
+      }
+      case 'draft':
+        for (const pan of [-0.62, 0.62]) {
+          noise(0, 80, 840, 0.78, 0.58, 0.35, pan, 0.97)
+          noise(0.11, 740, 4290, 0.58, 0.36, 0.32, pan, 0.75)
+          noise(0.22, 3500, 9300, 0.21, 0.29, 0.15, pan, 0.51)
+        }
+        break
+      case 'rill': {
+        // Many overlapping, short resonances over continuous flow. Avoid
+        // large pitch bends that make isolated air pockets stand out.
+        const seconds = n / RATE
+        for (const p of [-0.79, 0.79]) {
+          noise(0, 150, 920, 0.19, 28, 0.001, p)
+          noise(0, 490, 5480, 0.19, 21, 0.001, p)
+          noise(0, 1900, 12700, 0.084, 25, 0.001, p)
+        }
+        many(115 * seconds, (t, v, p) => {
+          const f = 407 + v * v * 2650
+          const d = (0.003 + 0.009 * rnd()) / seconds
+          const a = (0.14 + 0.29 * rnd()) * (0.83 + 0.17 * Math.sin(t * 21 + p * 5))
+          tone(t, f, a * 1.31, d, -f * 0.093, d * 1.2, p, 0.33 * d, 5 * d)
+          noise(t, f * 0.31, f * 2.3, a * 0.74, d * 1.96, d * 0.5, p, d * 7)
+        })
+        break
+      }
+      case 'arc': {
+        // Intermittent discharge on successive high-voltage half cycles.
+        const dt = RATE / n
+        for (let t = 0; t < 1; t += 0.00833 * dt) {
+          if (t && (rnd() < 0.13 || Math.sin(t * 26) < -0.64)) continue
+          const g = 0.32 + rnd() * 0.84
+          const side = rnd() - 0.5
+          noise(t, 1670, 15300, g * 1.6, 0.0021 * dt, 0.0001 * dt, side, 0.007 * dt)
+          noise(t, 185, 2240, g, 0.0036 * dt, 0.00013 * dt, side, 0.009 * dt)
+          tone(
+            t,
+            3410 + rnd() * 1160,
+            g * 0.54,
+            0.0013 * dt,
+            0,
+            0.002,
+            side,
+            0.00016 * dt,
+            0.005 * dt,
+          )
+        }
+        tone(0, 120, 0.19, 1.6)
+        break
+      }
+      case 'backspin': {
+        // Accelerate backwards through alternately high and low escapement
+        // clicks. The preset reverses the layer to turn decays into pickups.
+        for (let j = 0; j < 13; j++) {
+          const at = 0.025 + 0.029 * j + 0.0037 * j * j
+          const d = 0.009 + 0.0011 * j
+          const f = (j % 2 ? 1274 : 2090) * (1.34 - 0.042 * j)
+          const p = j % 2 ? 0.29 : -0.29
+          tone(at, f, 0.9, d, 0, 0.02, p, 0.0003, 0.091)
+          tone(at, f * 1.86, 0.51, d * 0.53, 0, 0.02, p, 0.0004, 0.063)
+          noise(at, 840, 9900, 1.4, d, 0.0002, p, 0.097)
+          noise(at, 138, 860, 0.8, d * 1.7, 0.0008, -p, 0.13)
+        }
+        break
+      }
+      case 'joint': {
+        // Friction changes at a few distinct angles of the hinge.
+        const force = new Float32Array(n)
+        for (const [at, len, hz] of [
+          [0, 0.18, 148],
+          [0.2, 0.39, 273],
+          [0.56, 0.38, 148],
+        ]) {
+          let phase = 1,
+            slip = 1
+          const size = Math.round(n * len)
+          for (let i = 0; i < size; i++) {
+            const t = i / size
+            phase += (hz * pitch * (0.95 + 0.16 * Math.sin(t * 5) - 0.35 * t * t) * slip) / RATE
+            if (phase >= 1) {
+              phase -= 1
+              slip = 0.86 + 0.25 * rnd()
+              force[Math.round(at * n) + i] =
+                Math.min(1, t * 19, 7 * (1 - t)) * (0.29 + rnd()) * (rnd() < 0.17 ? 0 : 1)
+            }
+          }
+        }
+        resonate(force, 0.33, [
+          [234, 0.14, 5],
+          [491, 0.16, 5],
+          [767, 0.16, 5],
+          [1233, 0.27, 5],
+          [1982, 0.23, 4],
+          [3925, 0.11, 2],
+        ])
+        noise(0, 244, 2500, 0.21, 0.75, 0.14)
+        break
+      }
+      case 'pin': {
+        const force = new Float32Array(n)
+        tap(force, 0.002, 1, 0.61)
+        tap(force, 0.054, 0.4, 0.39)
+        resonate(force, 0.81, [
+          [942, 0.2, 5],
+          [1861, 0.36, 7],
+          [2912, 0.59, 9],
+          [4241, 0.49, 8],
+          [6173, 0.51, 4],
+        ])
+        noise(0, 915, 10400, 0.69, 0.034)
+        break
+      }
+      case 'drive': {
+        // A slow load variation is shared between the rotating shaft and gears.
+        const seconds = n / RATE
+        let phase = 0
+        add(0, 1, 1, 7, 0.047, 0, (u) => {
+          const time = u * seconds
+          const load = 0.53 + 0.25 * Math.sin(3.1 * time) + 0.21 * Math.sin(4.7 * time + 0.28)
+          phase += (TAU * pitch * (82 + 19 * load)) / RATE
+          return (
+            (0.48 + 0.45 * load) *
+            (Math.sin(phase) +
+              0.5 * Math.sin(phase * 2) +
+              (0.14 + 0.13 * Math.sin(phase * 0.22)) * Math.sin(phase * 6) +
+              0.097 * Math.sin(phase * 11))
+          )
+        })
+        noise(0, 76, 950, 0.58, 3.2, 0.031)
+        noise(0, 1281, 5900, 0.21, 2.4, 0.09)
+        break
+      }
+      case 'packet': {
+        for (let i = 0; i < 9; i++) {
+          const at = i * 0.098,
+            f = 1050 * 2 ** ([0, 7, 3, 12][i % 4] / 12)
+          const p = i % 2 ? 0.39 : -0.39
+          tone(at, f, 0.8, 0.034, 0, 0.012, p, 0.004, 0.059)
+          tone(at, 2 * f, 0.19, 0.026, 0, 0.02, p, 0.003, 0.037)
+          noise(at, 980, 9000, 0.39, 0.007, 0.001, p, 0.021)
+        }
+        break
+      }
+      case 'suction': {
+        noise(0, 64, 742, 0.71, 0.5, 0.27)
+        noise(0.13, 850, 6700, 0.54, 0.29, 0.16)
+        many(23, (u, v, p) => {
+          const f = 153 + 764 * v,
+            t = 0.08 + u * 0.54
+          tone(t, f, 0.57, 0.024, -f * 0.46, 0.021, p, 0.006, 0.09)
+          noise(t, 520, 3400, 0.44, 0.026, 0.005, p, 0.09)
+        })
+        noise(0.59, 140, 1980, 1.24, 0.062)
+        tone(0.59, 246, 0.92, 0.048, -161, 0.028)
+        break
+      }
+      case 'flurry':
+      case 'rustle': {
+        const leaves = k === 'rustle',
+          seconds = n / RATE
+        // Bursts of wind disturb nearby clusters of leaves or grains.
+        many(3 + seconds * (leaves ? 8 : 13), (t, v, p, i) => {
+          const at = i ? t * 0.98 : 0
+          const d = Math.min(0.17, ((leaves ? 0.071 : 0.039) * (0.48 + v)) / seconds)
+          const wave = 0.47 + 0.27 * Math.sin(7 * at + 0.85) + 0.21 * Math.sin(21 * at + 0.3)
+          const g = (0.38 + rnd()) * wave
+          noise(at, leaves ? 580 : 1480, leaves ? 4900 : 8900, g * 0.47, d, d * 0.41, p, 4 * d)
+          for (let j = 0; j < 9; j++) {
+            const when = at + d * 2 * rnd()
+            noise(
+              when,
+              1300,
+              5900 + 4900 * rnd(),
+              g * (0.37 + rnd()),
+              d * 0.059,
+              d * 0.008,
+              p,
+              0.25 * d,
+            )
+          }
+        })
+        break
+      }
+      case 'kindling': {
+        const seconds = n / RATE
+        for (const p of [-0.6, 0.6]) noise(0, 56, 345, 0.24, 12, 0.009, p)
+        many(1 + seconds * 4, (t, v, p, i) => {
+          const at = i ? t : 0,
+            a = 0.52 + rnd(),
+            d = (0.002 + 0.005 * v) / seconds
+          noise(at, 128, 1360, a * 1.23, 2.6 * d, 0.14 * d, p, 14 * d)
+          noise(at, 1890, 10300, a * 1.84, d, 0.034 * d, p, 6 * d)
+          for (let j = 0; j < 3; j++)
+            noise(at + rnd() * 16 * d, 840, 7300, a * 0.75, d * 0.57, d * 0.04, p, 3 * d)
+        })
+        break
+      }
+      case 'insects': {
+        const seconds = n / RATE
+        for (let j = 0; j < 4; j++) {
+          const pan = rnd() * 1.46 - 0.73,
+            hz = Math.min(3040 + 1360 * rnd(), 17400 / pitch),
+            period = 0.43 + 0.49 * rnd()
+          const dt = 0.013 + 0.011 * rnd()
+          for (let t = j ? rnd() * 0.78 : 0; t < seconds; t += period * (0.74 + 0.56 * rnd())) {
+            const count = 3 + Math.floor(rnd() * 5),
+              level = 0.33 + 0.47 * rnd()
+            for (let m = 0; m < count; m++) {
+              const at = (t + m * dt) / seconds
+              tone(
+                at,
+                hz * (1 + 0.044 * rnd()),
+                level / (1 + j * 0.51),
+                (dt * 0.53) / seconds,
+                -146,
+                0.004 / seconds,
+                pan,
+                0.003 / seconds,
+                (0.84 * dt) / seconds,
+              )
+            }
+          }
+        }
+        break
+      }
+      case 'wingbeat': {
+        const seconds = n / RATE
+        for (let j = 0; j < 4; j++) {
+          let phase = 0
+          const f = (174 + 71 * rnd()) * pitch,
+            rate = 4 + 4 * rnd()
+          add(0, 1, 0.68, 3, 0.059, rnd() * 1.56 - 0.78, (u) => {
+            const t = seconds * u
+            const wobble = 0.072 * Math.sin(t * rate) + 0.032 * Math.sin(t * 27)
+            phase += (TAU * f * (1 + wobble)) / RATE
+            const gain = (0.21 + 0.79 * u ** 1.5) * (0.73 + 0.26 * Math.sin(rate * t + 0.73 * j))
+            return (
+              gain *
+              (0.34 * Math.sin(phase) +
+                0.45 * Math.sin(phase * 2) +
+                0.61 * Math.sin(phase * 3) +
+                0.45 * Math.sin(phase * 5) +
+                0.4 * Math.sin(phase * 7) +
+                0.25 * Math.sin(phase * 9))
+            )
+          })
+        }
+        break
+      }
+      case 'comb':
+        ring(0, 523.25, 0.95, 0.285, [
+          [1, 1, 1],
+          [1.009, 0.21, 0.74],
+          [2.02, 0.16, 0.43],
+          [6.24, 0.36, 0.11],
+          [8.95, 0.13, 0.056],
+        ])
+        noise(0, 1120, 8200, 0.45, 0.009)
+        noise(0.01, 341, 1670, 0.26, 0.042)
+        break
+      case 'chimeBell':
+        // Hum, prime, minor third, fifth, nominal and upper partials.
+        ring(0, 585, 0.87, 0.29, [
+          [0.5, 0.54, 1.36],
+          [1, 0.93, 1],
+          [1.003, 0.49, 0.94],
+          [1.194, 0.63, 0.91],
+          [1.51, 0.42, 0.81],
+          [2, 0.71, 0.74],
+          [2.687, 0.24, 0.46],
+          [3.04, 0.33, 0.37],
+          [4.18, 0.19, 0.27],
+          [5.48, 0.24, 0.15],
+        ])
+        noise(0, 694, 6180, 0.67, 0.012)
+        break
+      case 'palm': {
+        const dt = RATE / n
+        const f = 690 + 530 * rnd()
+        // The sealed palm cavity resonates very briefly before air escapes.
+        for (let t = 0; t < 0.89; t += (0.248 + 0.105 * rnd()) * dt) {
+          const a = 0.75 + 0.46 * rnd()
+          const p = rnd() * 0.3 - 0.15
+          noise(t, 410, 1980, 1.29 * a, 0.014 * dt, 0.0006 * dt, p, 0.063 * dt)
+          tone(
+            t,
+            f * (0.9 + 0.2 * rnd()),
+            1.33 * a,
+            0.007 * dt,
+            137,
+            0.004 * dt,
+            p,
+            0.0008 * dt,
+            0.036 * dt,
+          )
+          noise(t + 0.002 * dt, 1380, 6900, 1.17 * a, 0.008 * dt, 0.0002 * dt, p, 0.04 * dt)
+          noise(t + 0.009 * dt, 710, 3180, 0.61 * a, 0.054 * dt, 0.004 * dt, p, 0.189 * dt)
+          noise(t + 0.03 * dt, 270, 1410, 0.35 * a, 0.092 * dt, 0.02 * dt, -p, 0.31 * dt)
+        }
+        break
+      }
+      case 'songbird': {
+        let f = Math.min(2050 + rnd() * 1190, 17300 / pitch)
+        const count = 2 + Math.floor(rnd() * 3)
+        for (let j = 0; j < count; j++) {
+          const at = j / count,
+            len = (0.61 + 0.28 * rnd()) / count
+          const end = Math.min(1810 + rnd() * 2080, 18400 / pitch)
+          const p = rnd() * 0.38 - 0.19
+          tone(at, end, 0.84, 0.79 * len, f - end, 0.32 * len, p, 0.14 * len, len)
+          tone(at, end * 2, 0.105, 0.63 * len, 2 * (f - end), 0.32 * len, p, 0.11 * len, len)
+          f = end
+        }
+        break
+      }
+      case 'spring': {
+        // Closely spaced inharmonic modes beat as the coils relax.
+        for (let j = 1; j <= 11; j++) {
+          const f = 138 * j * (1 + 0.0038 * j * j)
+          tone(0.002 * j, f, 0.6 / Math.sqrt(j), 0.235, 98 * j, 0.083, j % 2 ? 0.32 : -0.32)
+          tone(0.002 * j, f * 1.032, 0.55 / Math.sqrt(j), 0.2, 69 * j, 0.073)
+        }
+        noise(0, 160, 3100, 0.58, 0.057)
+        break
+      }
+
       case 'die': {
         const force = new Float32Array(n)
         tap(force, 0, 1, 1.3)

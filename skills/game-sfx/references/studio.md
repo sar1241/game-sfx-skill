@@ -19,7 +19,9 @@ Studio retains the existing JSON IDs. A suffix from `-1` to `-4` indicates heavy
 
 Layers use `type` from the renderer's names table, `pitch` in semitones (−24 to +24), `gain` (0–100), `pan` (−100 left to +100 right), `muted` and `reverse` booleans. Set `start` as a percentage of the cue (0–95) and `span` as a percentage of remaining time (5–100). For `sine`, `triangle`, `square`, `noise` or `vector` (frequency sweep), set `hz` and `endHz` between 30 and 12000. Keep both fields for all other types.
 
-Choose `slash` for a pass through the air, `parry` for steel striking steel, `draw` for a rising scrape that frees the blade, or `sheath` for the reverse gesture and a firm stop. For `wooddoor`, adjust `latch`, `strain` and `pivot` independently to balance the mechanism, the frame and the hinge. Keep the transient of the physical action aligned with the game animation.
+Choose `slash` for a pass through the air, `parry` for steel striking steel, `draw` for a rising scrape that frees the blade, or `sheath` for the reverse gesture and a firm stop. For `wooddoor`, adjust `latch`, `strain` and `joint` independently to balance the mechanism, the frame and the hinge. Keep the transient of the physical action aligned with the game animation.
+
+To edit the action, adjust the layers that mark its timing. For example, move the three `shot` layers of `burst` to align the pressure fronts to three animation frames. Preserve the gaps. In `saw`, keep a short pause between the two `teeth` strokes. For `bowdraw`, keep `tension` building until the archer holds the string. The release is a separate event. In `brook`, use `rill` for steady water flowing over stones. In `rewind`, keep the `backspin` layer reversed to accelerate the clock ticks before the stop.
 
 When a sound matches a Studio event, link the base sound using `https://sar1241.github.io/game-sfx-skill/?sound=wooddoor` with the relevant ID. The link opens the factory sound. A saved design retains its own layer choices, even after the factory sound changes.
 

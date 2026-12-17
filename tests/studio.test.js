@@ -185,17 +185,18 @@ test('Clock and countdown keep one-second spacing in every style', () => {
   }
 })
 
+const mono = (id, style) => S.render({ ...S.preset(id, style), channels: 1 })[0]
+function energy(x, from = 0, to = 1) {
+  const part = x.subarray(
+    Math.floor(x.length * from),
+    Math.floor(x.length * to),
+  )
+  return part.reduce((sum, y) => sum + y * y, 0) / part.length
+}
+
 // These comparisons protect a few audible cues. They don't judge the
 // artistic quality of a sound or replace listening to it in a game.
 test('Distinct surfaces and gestures retain their acoustic cues', () => {
-  const mono = (id) => S.render({ ...S.preset(id), channels: 1 })[0]
-  function energy(x, from = 0, to = 1) {
-    const part = x.subarray(
-      Math.floor(x.length * from),
-      Math.floor(x.length * to),
-    )
-    return part.reduce((sum, y) => sum + y * y, 0) / part.length
-  }
   function brightness(id) {
     const x = mono(id)
     const changes = x
@@ -224,4 +225,39 @@ test('Distinct surfaces and gestures retain their acoustic cues', () => {
   assert.ok(energy(swarm, 0.66, 0.84) > 4 * energy(swarm, 0.02, 0.14))
   const roll = mono('drumroll')
   assert.ok(energy(roll, 0.6, 0.8) > 2 * energy(roll, 0, 0.2))
+})
+
+test('Separate shots, steps and saw strokes remain audible across styles', () => {
+  for (const [style] of S.styles.entries()) {
+    const burst = mono('burst', style)
+    for (const t of [0, 0.16, 0.32]) {
+      const attack = energy(burst, t, t + 0.06)
+      assert.ok(attack > 3 * energy(burst, t + 0.12, t + 0.16), 'shot at ' + t)
+    }
+    const ladder = mono('ladder', style)
+    for (const t of [0, 0.32, 0.65])
+      assert.ok(energy(ladder, t, t + 0.08) > 2 * energy(ladder, t + 0.2, t + 0.28))
+    const saw = mono('saw', style)
+    const turn = energy(saw, 0.45, 0.5)
+    assert.ok(Math.min(energy(saw, 0.12, 0.35), energy(saw, 0.6, 0.84)) > 4 * turn)
+  }
+})
+
+test('The bow builds tension and the axe strikes after its swing', () => {
+  const bow = mono('bowdraw')
+  const axe = mono('axe')
+  assert.ok(energy(bow, 0.65, 0.86) > 3 * energy(bow, 0, 0.08))
+  assert.ok(energy(bow, 0.94) < 0.1 * energy(bow))
+  assert.ok(energy(axe, 0.16, 0.26) > 4 * energy(axe, 0, 0.12))
+})
+
+test('The stream has continuous flow without isolated loud pops', () => {
+  for (const [style] of S.styles.entries()) {
+    const brook = mono('brook', style)
+    const mean = energy(brook)
+    for (let i = 0; i < 25; i++) {
+      const part = energy(brook, i / 25, (i + 1) / 25)
+      assert.ok(part > mean * 0.45 && part < mean * 2)
+    }
+  }
 })
