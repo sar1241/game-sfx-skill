@@ -1,6 +1,10 @@
 # Game SFX Studio
 
-The [web studio](https://sar1241.github.io/game-sfx-skill/) and `scripts/studio.js` share a renderer. Create a preset JSON first. Keep all fields, use ordinary JSON numbers and booleans, and do not add paths, URLs or code. Upload the edited JSON via the folder button on the website. No installation is required on the web.
+The [web studio](https://sar1241.github.io/game-sfx-skill/) and `scripts/studio.js` share a renderer. Create a preset JSON first. Keep all fields, use ordinary JSON numbers and booleans, and do not add paths, URLs or code. Open the edited JSON with the folder button on the website. No installation is required on the web.
+
+Choose a base event and then a style. For instance, `node scripts/studio.js preset bowdraw bow.json rough` makes the sound of drawing a bow with a rough texture. The 200 entries returned by `list` each support `default`, `heavy`, `light`, `dreamy` and `rough`. A style can affect pitch, timbre, envelope, reverb, layer balance, duration and seed.
+
+Studio retains the existing JSON IDs. A suffix from `-1` to `-4` indicates heavy, light, dreamy or rough, in that order. For example, `slash-1` opens with Heavy selected. Preserve the complete design when rendering a saved file. To change a style in JavaScript, use `studio.restyle(design, 'heavy')` with the module exported by `scripts/studio.js`. Changing only the ID leaves the sound parameters unchanged.
 
 | Fields | Range and meaning |
 | --- | --- |
@@ -13,7 +17,7 @@ The [web studio](https://sar1241.github.io/game-sfx-skill/) and `scripts/studio.
 | loop | Boolean. Generate an overlapping tail and crossfade the seam. Set the game engine to loop the entire WAV. |
 | layers | 1–8 objects. Start from a preset layer and duplicate it to add another. Keep layer order stable across revisions. |
 
-Layers use `type` from the renderer's names table, `pitch` in semitones (−24 to +24), `gain` (0–100), `pan` (−100 left to +100 right), `muted` and `reverse` booleans. Set `start` as a percentage of the cue (0–95) and `span` as a percentage of remaining time (5–100). For `sine`, `triangle`, `square` or `noise`, set `hz` and `endHz` between 30 and 12000. Keep both fields for all other types.
+Layers use `type` from the renderer's names table, `pitch` in semitones (−24 to +24), `gain` (0–100), `pan` (−100 left to +100 right), `muted` and `reverse` booleans. Set `start` as a percentage of the cue (0–95) and `span` as a percentage of remaining time (5–100). For `sine`, `triangle`, `square`, `noise` or `vector` (frequency sweep), set `hz` and `endHz` between 30 and 12000. Keep both fields for all other types.
 
 For example, use the `slash` preset, reduce the steel layer gain for a cloth weapon, or add a `bass` layer at 20% for a heavy blade. Use the full JSON for exact settings. A seed alone does not store the randomized slider values.
 

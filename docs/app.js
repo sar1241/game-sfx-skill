@@ -109,10 +109,13 @@
   let spec = S.preset('slash'),
     base = clone(spec),
     currentSave = null,
+    comparison = null,
     showSaved = false,
     likesOnly = false
   let favorites = read('likes', [])
-  favorites = new Set(Array.isArray(favorites) ? favorites.filter((id) => S.byID(id)) : [])
+  favorites = new Set(
+    Array.isArray(favorites) ? favorites.map((id) => S.byID(id)?.id).filter(Boolean) : [],
+  )
   let vault = read('vault', [])
   vault = Array.isArray(vault)
     ? vault.slice(0, 80).filter((value) => {
@@ -128,7 +131,7 @@
   const undo = [],
     redo = []
   function snapshot() {
-    return { spec: clone(spec), base, currentSave }
+    return { spec: clone(spec), base, currentSave, comparison }
   }
   function remember() {
     undo.push(snapshot())
@@ -143,7 +146,7 @@
   function historyMove(from, to) {
     if (!from.length) return
     to.push(snapshot())
-    ;({ spec, base, currentSave } = from.pop())
+    ;({ spec, base, currentSave, comparison } = from.pop())
     refresh()
   }
   $('undo').onclick = () => historyMove(undo, redo)
@@ -153,6 +156,7 @@
     spec = clone(data)
     base = clone(data)
     currentSave = saved
+    comparison = null
     libraryOpen(false)
     refresh()
     if (autoplay) play()
@@ -193,6 +197,21 @@
     leaf: '#def5cb',
     drop: '#dbeaff',
     crystal: '#f1dfff',
+    bow: '#fce3b9',
+    axe: '#dee6ff',
+    fang: '#f4d4ee',
+    clock: '#e5dcff',
+    harp: '#ffeabd',
+    book: '#e3deff',
+    bag: '#f6e2c7',
+    woodbox: '#ffe4bc',
+    feather: '#d4efff',
+    bell: '#fff0ad',
+    radar: '#cff3da',
+    bot: '#e0dcfd',
+    door: '#ffdeca',
+    key: '#fff3c7',
+    drum: '#ffdde8',
   }
   function list(reset = false) {
     $('presets').classList.toggle('chosen', !showSaved)
@@ -217,7 +236,7 @@
       ? t('저장한 소리', 'Saved')
       : likesOnly
         ? t('즐겨찾기', 'Favorites')
-        : t('프리셋', 'Presets')
+        : t('기본 효과음', 'Base sounds')
     $('count').textContent = result + '  ·  ' + entries.length
     const rows = $('rows'),
       scroll = rows.scrollTop
@@ -235,7 +254,8 @@
     for (const entry of entries) {
       const info = S.byID(entry.id)
       const row = el('div', 'row')
-      if (showSaved ? entry === currentSave : info.id === spec.id) row.classList.add('active')
+      if (showSaved ? entry === currentSave : info.id === S.byID(spec.id).id)
+        row.classList.add('active')
       const pick = el('button', 'pick')
       const img = el('img')
       img.alt = ''
@@ -247,7 +267,14 @@
       const d = showSaved ? entry : S.preset(entry.id)
       details.append(
         el('b', '', title(d)),
-        el('small', '', S.groups[info.group][lang] + '  ·  ' + d.duration.toFixed(2) + 's'),
+        el(
+          'small',
+          '',
+          (showSaved ? S.styles[S.styleOf(d.id)][lang] : S.groups[info.group][lang]) +
+            '  ·  ' +
+            d.duration.toFixed(2) +
+            's',
+        ),
       )
       pick.append(art, details)
       pick.onclick = () => openSound(d, showSaved ? entry : null)
@@ -697,7 +724,7 @@
     const l = adding ? S.layer('sine', 55) : clone(spec.layers[index])
     const extra = el('div', 'pair')
     const curves = () => {
-      extra.hidden = !['sine', 'triangle', 'square', 'noise'].includes(l.type)
+      extra.hidden = !['sine', 'triangle', 'square', 'noise', 'vector'].includes(l.type)
       extra.replaceChildren(
         slider(l, 'hz', 30, 12000, 1, t('시작 주파수', 'Start'), hz),
         slider(l, 'endHz', 30, 12000, 1, t('끝 주파수', 'End'), hz),
@@ -779,7 +806,8 @@
   $('add').onclick = () => layerDialog(null)
   $('reset').onclick = () => {
     remember()
-    spec = clone(base)
+    spec = S.restyle(base, S.styleOf(spec.id))
+    comparison = { start: base, last: JSON.stringify(spec) }
     refresh()
   }
   function vary(s, seed) {
@@ -835,7 +863,38 @@
       ),
     )
   }
+  // Compare styles against one snapshot so slider rounding and capped gains
+  // don't accumulate. A manual edit becomes the anchor for the next comparison.
+  function changeStyle(p) {
+    if (S.styleOf(spec.id) === p) {
+      halt()
+      listen()
+      return
+    }
+    const source = comparison?.last === JSON.stringify(spec) ? comparison.start : clone(spec)
+    remember()
+    spec = S.restyle(source, p)
+    comparison = { start: source, last: JSON.stringify(spec) }
+    refresh()
+    play()
+  }
+  const styleIcons = ['audio-lines', 'weight', 'feather', 'sparkles', 'zap']
+  const styleButtons = S.styles.map((_, p) => {
+    const b = button('', () => changeStyle(p), styleIcons[p], 'styleChoice')
+    b.append(el('span'))
+    $('styles').append(b)
+    return b
+  })
+  function displayStyles() {
+    const p = S.styleOf(spec.id)
+    styleButtons.forEach((b, i) => {
+      b.lastChild.textContent = S.styles[i][lang]
+      b.setAttribute('aria-pressed', String(i === p))
+    })
+  }
+
   function refresh() {
+    displayStyles()
     $('name').textContent = title(spec)
     $('name').title = title(spec)
     $('channels').textContent = spec.channels === 1 ? 'Mono' : 'Stereo'
@@ -895,8 +954,8 @@
         'p',
         '',
         t(
-          '1. 프리셋을 누르면 소리가 납니다. 새 레시피는 에디터의 레이어를 바꾸거나 추가해 만드세요. 사인파 등은 시작과 끝 주파수를 지정할 수 있습니다.',
-          '1. Choose a preset to listen. Edit or add layers to design a new sound. Set start and end frequencies on the oscillator voices.',
+          '1. 기본 효과음 200개 중 하나를 고른 뒤 파형 위에서 스타일을 바꿔 들어보세요. 레이어를 편집하거나 추가해서 나만의 소리를 만들 수 있습니다.',
+          '1. Pick one of 200 sounds, then compare the five styles above the waveform. Edit or add layers to make it your own.',
         ),
       ),
       el(
@@ -931,7 +990,8 @@
       .normalize('NFC')
       .replace(/[^가-힣a-z0-9_-]+/gi, '_')
       .slice(0, 60)
-    return 'sfx-' + stem + '-' + s.seed
+    const style = S.styleOf(s.id)
+    return 'sfx-' + stem + (style ? '-' + S.styles[style][1].toLowerCase() : '') + '-' + s.seed
   }
   $('design').onclick = () =>
     download(
@@ -1066,7 +1126,7 @@
       return
     }
     if (e.target.matches('input,select,textarea')) return
-    if (e.key === ' ' && !e.repeat) {
+    if (e.key === ' ' && !e.repeat && !e.target.closest('.styleChoice')) {
       e.preventDefault()
       $('play').click()
     }

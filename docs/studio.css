@@ -1202,3 +1202,113 @@ input:disabled {
     font-size: 13px;
   }
 }
+
+/* Styles belong to the active sound. Keep the whole set in view on touch screens. */
+main .heading {
+  margin-bottom: 16px;
+}
+.styleBar,
+#styles {
+  display: flex;
+  align-items: center;
+}
+.styleBar {
+  gap: 16px;
+  margin-bottom: 18px;
+}
+#styleTitle {
+  font-weight: 650;
+  color: #55566a;
+  font-size: 14px;
+}
+#styles {
+  gap: 7px;
+}
+.styleChoice {
+  height: 36px;
+  padding: 0 14px;
+  gap: 7px;
+  background: white;
+  border: 1px solid #dfdfe9;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #54556b;
+  white-space: nowrap;
+}
+.styleChoice svg {
+  height: 16px;
+  width: 16px;
+}
+.styleChoice:hover {
+  border-color: #b09cfa;
+}
+.styleChoice[aria-pressed='true'] {
+  font-weight: 700;
+  color: #5a31d4;
+  background: #eee9ff;
+  border-color: #a993f6;
+  box-shadow: inset 0 0 0 0.5px #ad95ff;
+}
+@media (max-width: 1080px) {
+  .styleBar {
+    gap: 10px;
+  }
+  .styleChoice {
+    font-size: 13px;
+    padding: 0 10px;
+    gap: 5px;
+  }
+}
+@media (max-width: 960px) {
+  .styleBar {
+    gap: 6px;
+  }
+  #styles {
+    gap: 5px;
+  }
+  .styleChoice {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 620px) {
+  #styleTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .styleBar {
+    margin-bottom: 13px;
+  }
+  main .heading {
+    margin-bottom: 12px;
+  }
+  #styles {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .styleChoice {
+    height: 54px;
+    gap: 4px;
+    font-size: 12px;
+    flex-direction: column;
+    padding-inline: 0;
+  }
+  .styleChoice svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+@media (max-height: 800px) and (min-width: 1001px) {
+  main .heading {
+    margin-bottom: 11px;
+  }
+  .styleBar {
+    margin-bottom: 12px;
+  }
+  .styleChoice {
+    height: 33px;
+  }
+}
