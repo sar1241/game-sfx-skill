@@ -106,7 +106,8 @@
   }
   document.querySelectorAll('[data-i]').forEach((node) => node.replaceWith(icon(node.dataset.i)))
   const clone = (o) => JSON.parse(JSON.stringify(o))
-  let spec = S.preset('slash'),
+  const linkedSound = new URLSearchParams(location.search).get('sound')
+  let spec = S.preset(S.byID(linkedSound) ? linkedSound : 'slash'),
     base = clone(spec),
     currentSave = null,
     comparison = null,
@@ -1141,4 +1142,5 @@
     }
   })
   translateUI()
+  if (linkedSound) document.querySelector('#rows .active')?.scrollIntoView({ block: 'nearest' })
 })()

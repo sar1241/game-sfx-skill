@@ -166,3 +166,62 @@ test('All individual voices render at short lengths and both pitch extremes', ()
       assert.ok(peak > 0 && peak < 1, key)
     }
 })
+
+test('Clock and countdown keep one-second spacing in every style', () => {
+  for (const [p] of S.styles.entries()) {
+    for (const [id, type, seconds] of [
+      ['clockwork', 'tick', [0, 1]],
+      ['countdown', 'chip', [0, 1, 2, 3]],
+    ]) {
+      const spec = S.preset(id, p)
+      const starts = spec.layers
+        .filter((l) => l.type === type)
+        .map((l) => Math.round((l.start * spec.duration * S.RATE) / 100))
+      assert.deepEqual(
+        starts,
+        seconds.map((t) => t * S.RATE),
+      )
+    }
+  }
+})
+
+// These comparisons protect a few audible cues. They don't judge the
+// artistic quality of a sound or replace listening to it in a game.
+test('Distinct surfaces and gestures retain their acoustic cues', () => {
+  const mono = (id) => S.render({ ...S.preset(id), channels: 1 })[0]
+  function energy(x, from = 0, to = 1) {
+    const part = x.subarray(
+      Math.floor(x.length * from),
+      Math.floor(x.length * to),
+    )
+    return part.reduce((sum, y) => sum + y * y, 0) / part.length
+  }
+  function brightness(id) {
+    const x = mono(id)
+    const changes = x
+      .subarray(1)
+      .reduce((sum, y, i) => sum + (y - x[i]) ** 2, 0)
+    return changes / x.length / energy(x)
+  }
+  assert.ok(brightness('metalstep') > 1.8 * brightness('step'))
+  assert.ok(brightness('window') > 1.6 * brightness('breakjar'))
+  assert.ok(brightness('parry') > 2 * brightness('shield'))
+  const pass = mono('slash'),
+    clash = mono('parry')
+  assert.ok(energy(pass, 0.11, 0.2) > 2 * energy(pass, 0, 0.07))
+  assert.ok(energy(clash, 0, 0.08) > 3 * energy(clash, 0.28, 0.36))
+  const opening = mono('wooddoor'),
+    slam = mono('doorslam')
+  assert.ok(energy(opening, 0.03, 0.12) > 0.1 * energy(opening))
+  assert.ok(energy(opening, 0.57, 0.8) > 0.32 * energy(opening))
+  assert.ok(energy(slam, 0.57, 0.8) < 0.06 * energy(slam))
+  const flock = mono('crow')
+  assert.ok(
+    Math.min(energy(flock, 0, 0.25), energy(flock, 0.5, 0.72)) >
+      5 * energy(flock, 0.38, 0.46),
+  )
+  const swarm = mono('swarm')
+  assert.ok(energy(swarm, 0.66, 0.84) > 4 * energy(swarm, 0.02, 0.14))
+  const roll = mono('drumroll')
+  assert.ok(energy(roll, 0.6, 0.8) > 2 * energy(roll, 0, 0.2))
+})

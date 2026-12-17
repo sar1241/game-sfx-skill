@@ -19,6 +19,10 @@ Studio retains the existing JSON IDs. A suffix from `-1` to `-4` indicates heavy
 
 Layers use `type` from the renderer's names table, `pitch` in semitones (−24 to +24), `gain` (0–100), `pan` (−100 left to +100 right), `muted` and `reverse` booleans. Set `start` as a percentage of the cue (0–95) and `span` as a percentage of remaining time (5–100). For `sine`, `triangle`, `square`, `noise` or `vector` (frequency sweep), set `hz` and `endHz` between 30 and 12000. Keep both fields for all other types.
 
-For example, use the `slash` preset, reduce the steel layer gain for a cloth weapon, or add a `bass` layer at 20% for a heavy blade. Use the full JSON for exact settings. A seed alone does not store the randomized slider values.
+Choose `slash` for a pass through the air, `parry` for steel striking steel, `draw` for a rising scrape that frees the blade, or `sheath` for the reverse gesture and a firm stop. For `wooddoor`, adjust `latch`, `strain` and `pivot` independently to balance the mechanism, the frame and the hinge. Keep the transient of the physical action aligned with the game animation.
+
+When a sound matches a Studio event, link the base sound using `https://sar1241.github.io/game-sfx-skill/?sound=wooddoor` with the relevant ID. The link opens the factory sound. A saved design retains its own layer choices, even after the factory sound changes.
+
+Use the full JSON for exact settings. A seed alone does not store the randomized slider values.
 
 The CLI outputs 48 kHz 24-bit WAV. Keep the Studio JSON under 64 KiB. The browser and CLI should sound alike at the same settings. Different JavaScript runtimes may round individual samples differently.
