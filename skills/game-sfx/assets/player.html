@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game SFX · 소리 보관함</title>
+<style>
+:root {color-scheme:dark;--paper:#f3efe7;--ink:#151716;--mint:#aaf6c8;--dim:#a9b4ae;--rule:#373d39}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:1180px;margin:auto;padding:32px 5% 60px}
+header,nav,.line,.footer,button,a,.brand{display:flex;align-items:center}
+header,.line,.footer{justify-content:space-between}
+header{padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.brand{gap:12px;font-weight:750;font-size:21px;letter-spacing:-.6px}
+.brand svg{color:var(--mint)}
+small,.sub,.num,.tag,footer,output{font:12px ui-monospace,monospace;color:var(--dim)}
+h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.055em;margin:0 0 8px}
+p{margin:0;color:var(--dim);font-size:14px;line-height:1.6}
+nav{justify-content:space-between;flex-wrap:wrap;gap:16px;padding:32px 0}
+button,a{cursor:pointer;font:inherit;font-weight:600;background:transparent;color:inherit;text-decoration:none;border:none;gap:8px;justify-content:center}
+button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#stop{border:1px solid #5c665f;border-radius:50px;padding:11px 16px;font-size:13px}
+#stop:disabled{opacity:.46;cursor:default}
+#stop:before{content:"";width:9px;height:9px;background:currentColor}
+section{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,284px),1fr))}
+article{min-width:0;background:#202421;border:1px solid var(--rule);border-radius:16px;padding:19px}
+article.live{border-color:var(--mint);background:#202d25}
+h2{font-size:19px;margin:0 0 6px;letter-spacing:-.04em;overflow-wrap:anywhere}
+.sub{overflow-wrap:anywhere;line-height:1.52}
+.tag{color:var(--mint);margin-left:6px}
+.play{border-radius:50%;background:var(--mint);height:44px;width:44px;flex-shrink:0;color:var(--ink);margin-left:10px}
+.play:hover{background:#dcffe9}
+.live .play{background:#ffbc78}.live.loop .play svg{display:none}.live.loop .play:after{content:"";width:14px;height:14px;background:var(--ink);border-radius:2px}
+.scope{height:58px;display:flex;align-items:center;margin:15px 0;gap:2px}
+i{background:#749687;border-radius:5px;flex:1}
+i.lit{background:var(--mint)}
+.num{min-width:29px;height:29px;border:1px solid #48514b;border-radius:7px}
+.num[aria-pressed=true]{background:#dae5da;color:var(--ink);border-color:#dae5da}
+.variants{display:flex;flex-wrap:wrap;gap:5px}
+a{color:var(--paper);font-size:12px;padding:6px;margin-left:12px}
+a:hover{color:var(--mint)}
+footer{margin-top:26px;line-height:1.6}
+@media(max-width:520px){main{padding-top:20px}small{font-size:10px}.sub{font-size:11px}nav{padding:22px 0}h1{font-size:30px}p{font-size:13px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="34" height="28" viewBox="0 0 34 28" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M2 12v4m6-9v14m6-18v22m6-15v8m6-13v18m6-11v4"/></svg>Game SFX</div>
+<small>48 kHz &nbsp; / &nbsp; 24-bit PCM</small>
+</header>
+<nav><div><h1>소리 보관함</h1><p id="info"></p></div><button id="stop" disabled>재생 중지</button></nav>
+<section aria-label="효과음"></section>
+<footer>LOCAL SYNTHESIS &nbsp; / &nbsp; 숫자를 누르면 해당 버전이 재생됩니다. WAV 버튼으로 선택한 파일을 저장하세요.</footer>
+</main>
+<script>
+const tracks=/*TRACKS*/[]
+const groups=new Map()
+for(const t of tracks){
+  if(!groups.has(t.name)) groups.set(t.name,[])
+  groups.get(t.name).push(t)
+}
+const info=document.querySelector('#info'),stopBtn=document.querySelector('#stop')
+info.textContent=groups.size+'개 효과음 · '+tracks.length+'개 파일 · 루프는 연속 재생됩니다.'
+let ctx,source,request=0
+function stop(){
+  ++request
+  if(source){source.stop();source=null}
+  stopBtn.disabled=true
+  document.querySelectorAll('.live,.lit').forEach(el=>el.classList.remove('live','lit'))
+}
+stopBtn.onclick=stop
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()})
+for(const [name,takes] of groups){
+  const card=document.createElement('article')
+  if(takes[0].loop)card.classList.add("loop")
+  card.innerHTML='<div class="line"><div><h2></h2><div class="sub"></div></div><button class="play"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M4 2L19 11L4 20Z" fill="currentColor"/></svg></button></div><div class="scope"></div><div class="footer"><div class="variants"></div><a download>WAV <svg width="15" height="15" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M7 1v9m-4-4 4 4 4-4M1 10v4h12v-4"/></svg></a></div>'
+  const el=s=>card.querySelector(s)
+  const play=el('.play'),scope=el('.scope'),dl=el('a'),nums=el('.variants')
+  let idx=0
+  el('h2').textContent=takes[0].label
+  play.setAttribute('aria-label',takes[0].label+' 재생')
+  function select(i){
+    idx=i
+    const t=takes[i]
+    dl.download=t.file
+    dl.href=t.url
+    el('.sub').textContent=name+' · '+t.seconds.toFixed(2)+'s · '+(t.channels===2?'ST':'MONO')+(t.loop?' · ↻ LOOP':'')
+    Array.from(nums.children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+    scope.replaceChildren(...t.wave.map(h=>{
+      const node=document.createElement('i')
+      node.style.height=Math.max(3,h)+'%'
+      return node
+    }))
+  }
+  async function listen(i){
+    stop()
+    const ticket=request
+    select(i)
+    const t=takes[i]
+    try {
+      ctx??=new AudioContext({sampleRate:48000})
+      await ctx.resume()
+      const raw=Uint8Array.from(atob(t.url.split(',')[1]),c=>c.charCodeAt(0))
+      const buffer=await ctx.decodeAudioData(raw.buffer)
+      if(request!==ticket)return
+      source=ctx.createBufferSource()
+      source.buffer=buffer
+      source.loop=t.loop
+      source.connect(ctx.destination)
+      source.onended=()=>{if(ticket===request)stop()}
+      source.start()
+      const start=ctx.currentTime
+      stopBtn.disabled=false
+      card.classList.add('live')
+      function frame(){
+        if(ticket!==request)return
+        const pos=((ctx.currentTime-start)/buffer.duration)%1
+        Array.from(scope.children).forEach((n,j)=>n.classList.toggle('lit',j<t.wave.length*pos))
+        requestAnimationFrame(frame)
+      }
+      frame()
+    }catch(e){stop();info.textContent='브라우저에서 WAV 재생을 시작할 수 없습니다. WAV 파일을 저장해 확인하세요.'}
+  }
+  play.onclick=()=>card.classList.contains('live')&&takes[idx].loop?stop():listen(idx)
+  takes.forEach((t,i)=>{
+    const b=document.createElement('button')
+    b.className='num'
+    b.textContent=String(i+1).padStart(2,'0')
+    b.setAttribute('aria-label',t.label+' 버전 '+(i+1))
+    b.onclick=()=>listen(i)
+    nums.append(b)
+  })
+  select(0)
+  document.querySelector('section').append(card)
+}
+</script>
+</html>

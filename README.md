@@ -1,0 +1,74 @@
+# Game SFX
+
+한국어로 게임 속 동작을 설명하면 Codex가 소리를 설계하고 Python으로 직접 합성하는 스킬입니다. 짧은 버튼 소리부터 전투 타격음, 반복 재생되는 환경음까지 만들 수 있습니다. 필요한 패키지를 설치한 뒤에는 **인터넷 연결, 오디오 API 키, 녹음 샘플, GPU 없이** 렌더링합니다.
+
+[15초 데모 듣기](https://raw.githubusercontent.com/sar1241/game-sfx-skill/main/examples/harbor-preview.mp3) · [샘플 설계도](examples/harbor.json) · [스킬 사용 지침](skills/game-sfx/SKILL.md)
+
+> $game-sfx 비 오는 항구에서 나무 부두를 뛰어가는 소리 4개를 만들어 줘. 발뒤꿈치가 먼저 닿고 판자가 낮게 울리게 해줘. 각각 0.32초 모노로 만들고, 비교해서 들을 수 있게 해줘.
+
+## 설치
+
+Codex에서 아래 문장을 입력합니다.
+
+```text
+$skill-installer https://github.com/sar1241/game-sfx-skill/tree/main/skills/game-sfx 에 있는 스킬을 설치해 줘.
+```
+
+직접 설치할 때는 [skills/game-sfx](skills/game-sfx) 폴더 전체를 게임 프로젝트의 `.agents/skills/game-sfx/` 또는 개인용 `~/.agents/skills/game-sfx/`에 복사합니다. 복사 후 `game-sfx/SKILL.md`가 바로 보여야 합니다. 스킬 목록에 보이지 않으면 Codex를 다시 시작합니다.
+
+Python 3.10 이상, NumPy와 SciPy가 필요합니다. 첫 실행 때 Codex에 프로젝트 가상환경을 사용해 의존성도 설치해 달라고 요청할 수 있습니다. Codex 자체를 사용하는 데 필요한 계정과 네트워크는 로컬 오디오 합성과 별개입니다.
+
+## 원하는 소리를 설명하는 법
+
+동작, 재질, 접촉 시점, 반복 빈도를 알려주면 게임에 맞게 설계하기 좋습니다.
+
+| 원하는 소리 | Codex에 입력할 요청 |
+| --- | --- |
+| 칼날 반격 | `$game-sfx 60fps 애니메이션에서 9프레임에 칼이 부딪혀. 직전에 왼쪽에서 휘두르는 바람 소리, 충돌 때 낮은 타격과 쇳소리를 겹쳐서 3개 만들어 줘.` |
+| 상점 UI | `$game-sfx 진주 획득음을 물방울과 맑은 두 음으로 만들어 줘. 0.5초 안에 끝나고 연속 클릭해도 귀가 피곤하지 않게 해줘.` |
+| 환경 루프 | `$game-sfx 밤바다 파도와 작은 빗방울이 들리는 스테레오 루프를 12초로 만들어 줘. 배경음악이 들어갈 자리를 남겨줘.` |
+| 수정 | `$game-sfx 두 번째 버전의 접촉 시점과 음높이는 유지하고, 금속 잔향만 더 작게 줄여서 새 폴더에 저장해 줘.` |
+
+Codex는 21가지 합성 소리와 직접 그린 음높이·음량 곡선을 조합합니다. 같은 시드와 설계도, 같은 실행 환경을 보관하면 변주를 다시 만들 수 있습니다. 재질별 공명, 입자음, 공기의 움직임을 조합하는 방식이라 정밀한 자연 현장음이나 사람 목소리에는 한계가 있습니다.
+
+## 샘플을 직접 만들기
+
+저장소 루트에서 다음 명령을 실행합니다. macOS와 Linux 기준이며 Windows에서는 `.venv/bin/python`을 `.venv\Scripts\python.exe`로 바꿉니다.
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install -r skills/game-sfx/requirements.txt
+.venv/bin/python skills/game-sfx/scripts/sfx.py render examples/harbor.json --out out/harbor --player
+.venv/bin/python skills/game-sfx/scripts/sfx.py check out/harbor
+```
+
+`out/harbor/listen.html`을 브라우저로 열면 12개 효과음의 총 27개 WAV를 재생하고 저장할 수 있습니다. 파일에 소리가 들어 있어 HTML만 따로 복사해도 작동합니다. 재생 버튼은 선택한 버전을 재생하며 숫자 버튼은 버전을 전환합니다. 루프 재생은 정지 버튼이나 Esc 키로 멈춥니다.
+
+<details>
+<summary>오프라인 플레이어 화면 보기</summary>
+
+![항구 샘플 12종의 파형과 버전별 재생 버튼](examples/player.png)
+
+</details>
+
+| 출력물 | 용도 |
+| --- | --- |
+| `*_01.wav`, `*_02.wav` 등 | 48 kHz, 24비트 PCM 원본. 위치가 있는 발소리는 모노, 환경음은 스테레오로 제작했습니다. |
+| `design.json` | 수정 가능한 설계도. 바꾼 뒤 새 출력 폴더를 지정해 다시 생성합니다. |
+| `manifest.json` | 파일별 피크 추정값, RMS, 길이, 채널, 루프 여부, SHA-256, 생성 코드 해시와 패키지 버전입니다. |
+| `listen.html` | `--player`를 붙였을 때 만드는 오프라인 플레이어입니다. |
+
+엔진에는 필요한 WAV만 가져오세요. 반복 환경음은 엔진에서 파일 전체 구간 루프를 켜고, 발소리는 직전과 다른 버전을 골라 재생하세요. 기본 피크 상한은 −3 dB입니다. 여러 효과음이 겹칠 때는 게임 내에서 버스 레벨을 조정하세요.
+
+## 음원 출처와 상업용 프로젝트
+
+번들 렌더러는 수식으로 계산한 파형과 시드 기반 노이즈에서 시작합니다. 외부 음원, 유료 합성 서비스, 학습 모델을 사용하지 않으므로 그 서비스의 음원 이용 약관이나 요금제에 의존하지 않습니다. 생성 이력은 설계도와 매니페스트에 남습니다. 게임에 별도로 추가하는 음원과 다른 저작물의 권리는 따로 확인하세요. 이 설명은 개별 결과물에 대한 법률적 보증을 제공하지 않습니다.
+
+## 개발 및 검사
+
+[합성 파라미터와 설계 예제](skills/game-sfx/references/score.md)에서 사용자 정의 파형과 필터 설정을 확인할 수 있습니다. 테스트는 합성, 재현성, 파일 손상, 루프 경계 및 네트워크 없는 렌더링을 점검합니다. 수치 검사는 실제 게임에서의 청취 평가와 함께 사용하세요.
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python examples/reel.py out/harbor out/preview.wav
+```

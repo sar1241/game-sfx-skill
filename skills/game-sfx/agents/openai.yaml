@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game SFX"
+  short_description: "게임 효과음 제작, 반복 변주 및 루프 검수 · WAV"
+  default_prompt: "Use $game-sfx to create original game sound effects, render variations, and check the WAVs for playback."

@@ -1,0 +1,105 @@
+{
+  "seed": 7241,
+  "cues": [
+    {
+      "name": "inventory", "label": "가방 열기", "duration": 0.17, "variants": 2, "rms_db": -22,
+      "layers": [
+        {"voice":"click", "pitch":-3},
+        {"voice":"bubble", "at":0.012, "duration":0.15, "pitch":-4, "gain_db":-7}
+      ]
+    },
+    {
+      "name": "pearl", "label": "진주 획득", "duration": 0.58, "variants": 2, "space": 0.29, "rms_db": -21,
+      "layers": [
+        {"voice":"bubble", "duration":0.26, "pitch":2, "gain_db":-2},
+        {"voice":"coin", "at":0.033, "pitch":-3, "lowpass":6800},
+        {"voice":"tone", "hz":[[0,415],[0.09,523.25],[1,523.25]], "env":[[0,0],[0.03,1],[0.34,0.25],[1,0]], "gain_db":-7}
+      ]
+    },
+    {
+      "name": "pier", "label": "부두 위의 발걸음", "duration": 0.32, "variants": 4, "channels": 1, "rms_db": -21,
+      "layers": [
+        {"voice":"wood", "pitch":-2},
+        {"voice":"grass", "at":0.014, "jitter_ms":9, "pitch":3, "highpass":1200, "gain_db":-13}
+      ]
+    },
+    {
+      "name": "shore", "label": "자갈길 발걸음", "duration": 0.36, "variants": 4, "channels": 1, "rms_db": -21,
+      "layers": [
+        {"voice":"gravel", "pitch":-1},
+        {"voice":"splash", "at":0.047, "jitter_ms":12, "highpass":420, "pitch":4, "gain_db":-10}
+      ]
+    },
+    {
+      "name": "cast", "label": "낚싯줄 던지기", "duration": 1.18, "variants": 2, "space": 0.11, "rms_db": -20,
+      "layers": [
+        {"voice":"whoosh", "duration":0.42, "pitch":4, "pan":-0.24, "gain_db":-3},
+        {"voice":"noise", "at":0.095, "duration":0.395, "band":[2900,4100], "env":[[0,0],[0.08,1],[0.71,0.4],[1,0]], "gain_db":-18},
+        {"voice":"splash", "at":0.506, "pitch":3, "pan":0.32},
+        {"voice":"bubble", "at":0.564, "duration":0.42, "pan":0.35, "pitch":-8, "gain_db":-4}
+      ]
+    },
+    {
+      "name":"cutlass", "label":"커틀러스 반격", "duration":0.94, "variants":3, "space":0.24, "rms_db":-18,
+      "layers":[
+        {"voice":"whoosh", "duration":0.34, "pitch":-2, "gain_db":-3},
+        {"voice":"hit", "at":0.153, "duration":0.48, "pitch":-3},
+        {"voice":"clang", "at":0.155, "pitch":1, "gain_db":-1, "lowpass":9500},
+        {"voice":"noise", "at":0.158, "duration":0.11, "band":[2000,9800], "env":[[0,1],[0.15,0.4],[1,0]], "gain_db":-9}
+      ]
+    },
+    {
+      "name":"pulse", "label":"작살 발사", "duration":0.72, "variants":2, "space":0.18,
+      "layers":[
+        {"voice":"click", "duration":0.16, "pitch":-7, "gain_db":-4},
+        {"voice":"laser", "at":0.026, "duration":0.55, "pitch":-3, "gain_db":-0.5},
+        {"voice":"hit", "at":0.028, "duration":0.35, "highpass":230},
+        {"voice":"tone", "at":0.024, "duration":0.38, "gain_db":-8, "hz":[[0,320],[0.08,87],[0.5,53],[1,40]], "env":[[0,0],[0.02,1],[0.27,0.55],[1,0]]}
+      ]
+    },
+    {
+      "name":"frost", "label":"빙결 파열", "duration":1.35, "variants":2, "space":0.47,
+      "layers":[
+        {"voice":"whoosh", "duration":0.3, "reverse":true, "gain_db":-6, "highpass":480},
+        {"voice":"ice", "at":0.22, "pitch":-2},
+        {"voice":"blast", "at":0.224, "duration":0.78, "lowpass":730, "gain_db":-1},
+        {"voice":"ice", "at":0.37, "pitch":3, "highpass":1600, "pan":0.47, "gain_db":-11}
+      ]
+    },
+    {
+      "name":"cannon", "label":"함포 발사", "duration":1.85, "variants":2, "space":0.42,
+      "layers":[
+        {"voice":"hit", "duration":0.33, "pitch":2, "gain_db":-1},
+        {"voice":"blast", "at":0.008, "pitch":-2},
+        {"voice":"wood", "at":0.042, "duration":0.51, "pitch":-7, "gain_db":-6},
+        {"voice":"blast", "at":0.245, "lowpass":650, "gain_db":-14, "pan":-0.45}
+      ]
+    },
+    {
+      "name":"tide", "label":"파도의 축복", "duration":1.82, "variants":2, "space":0.52, "rms_db":-20,
+      "layers":[
+        {"voice":"heal"},
+        {"voice":"splash", "duration":0.87, "pitch":6, "highpass":700, "gain_db":-9},
+        {"voice":"bubble", "at":0.09, "duration":0.28, "pitch":-3, "pan":-0.28, "gain_db":-4},
+        {"voice":"bubble", "at":0.216, "duration":0.36, "pitch":4, "pan":0.32, "gain_db":-6}
+      ]
+    },
+    {
+      "name":"chest", "label":"보물상자 개봉", "duration":1.73, "space":0.44, "rms_db":-20,
+      "layers":[
+        {"voice":"wood", "duration":0.33, "pitch":-4, "gain_db":-2},
+        {"voice":"clang", "at":0.034, "duration":0.23, "highpass":850, "gain_db":-10},
+        {"voice":"reward", "at":0.143},
+        {"voice":"whoosh", "at":0.031, "duration":0.71, "pitch":4, "highpass":680, "gain_db":-13}
+      ]
+    },
+    {
+      "name":"rainy_harbor", "label":"빗속의 항구", "duration":8, "loop":true, "rms_db":-24,
+      "layers":[
+        {"voice":"surf", "pitch":-1},
+        {"voice":"rain", "gain_db":-3, "lowpass":9000},
+        {"voice":"wind", "pitch":-4, "gain_db":-8}
+      ]
+    }
+  ]
+}

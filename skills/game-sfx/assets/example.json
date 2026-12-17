@@ -1,0 +1,29 @@
+{
+  "seed": 483,
+  "cues": [
+    {
+      "name": "moon_shard",
+      "label": "달빛 조각 획득",
+      "duration": 0.57,
+      "space": 0.18,
+      "rms_db": -21,
+      "variants": 3,
+      "layers": [
+        {"voice":"click", "duration":0.09, "pitch":4, "gain_db":-4},
+        {"voice":"coin", "at":0.026, "pitch":-5, "lowpass":6400, "jitter_ms":4},
+        {
+          "voice":"tone", "at":0.002, "duration":0.26, "gain_db":-5,
+          "hz":[[0,260],[0.22,659.25],[1,659.25]],
+          "env":[[0,0],[0.07,1],[0.45,0.26],[1,0]]
+        }
+      ]
+    },
+    {
+      "name":"winter_wind", "label":"겨울 바람", "duration":6, "loop":true,
+      "layers":[
+        {"voice":"wind", "pitch":2},
+        {"voice":"noise", "band":[1600,4700], "env":[[0,0.3],[0.34,1],[0.78,0.18],[1,0.52]], "gain_db":-13}
+      ]
+    }
+  ]
+}
