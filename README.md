@@ -6,6 +6,14 @@
 
 > $game-sfx 비 오는 항구에서 나무 부두를 뛰어가는 소리 4개를 만들어 줘. 발뒤꿈치가 먼저 닿고 판자가 낮게 울리게 해줘. 각각 0.32초 모노로 만들고, 비교해서 들을 수 있게 해줘.
 
+## 다운로드
+
+| 파일 | 내용 |
+| --- | --- |
+| [Codex 스킬 ZIP](https://github.com/sar1241/game-sfx-skill/raw/refs/heads/main/downloads/game-sfx.zip) | 게임 프로젝트의 `.agents/skills/` 안에 압축을 풀면 됩니다. |
+| [항구 효과음 WAV 27개](https://github.com/sar1241/game-sfx-skill/raw/refs/heads/main/downloads/harbor-wav.zip) | 48 kHz 24비트 원본과 설계도, 생성 기록이 포함되어 있습니다. |
+| [오프라인 플레이어 ZIP](https://github.com/sar1241/game-sfx-skill/raw/refs/heads/main/downloads/harbor-player.zip) | 압축을 풀고 `listen.html`을 열어 재생하세요. 원하는 버전만 WAV로 저장할 수 있습니다. |
+
 ## 설치
 
 Codex에서 아래 문장을 입력합니다.
