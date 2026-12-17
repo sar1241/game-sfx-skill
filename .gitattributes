@@ -3,3 +3,7 @@
 *.mp3 binary
 *.png binary
 *.zip binary
+*.woff2 binary
+*.wasm binary
+*.gz binary
+docs/vendor/** -text -diff

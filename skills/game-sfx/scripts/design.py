@@ -109,6 +109,8 @@ def validate(plan):
         names.add(name)
         if not isinstance(cue.get("label", ""), str):
             raise TypeError("label must be text")
+        if len(cue.get("label", "")) > 256:
+            raise ValueError("label exceeds 256 characters")
         loop = cue.get("loop", False)
         if type(loop) is not bool:
             raise ValueError("loop must be boolean")

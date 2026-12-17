@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#7045ea" />
+    <title>Game SFX Studio · 게임 효과음 만들기</title>
+    <meta
+      name="description"
+      content="200가지 프리셋으로 게임 효과음을 만들고 WAV, MP3, OGG를 내려받으세요. Design, layer and export game sounds in your browser."
+    />
+    <link rel="icon" href="assets/logo.svg" />
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="studio.js"></script>
+    <script defer src="vendor/WasmMediaEncoder.min.js"></script>
+    <script defer src="export.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <img src="assets/logo.svg" width="36" height="36" alt="" /><b>Game SFX</b
+          ><span>Studio</span>
+        </div>
+        <nav>
+          <button id="guide">
+            <i data-i="circle-question-mark"></i><span data-t="사용법|Guide"></span>
+          </button>
+          <button id="lang">
+            <i data-i="globe"></i><span data-t="한국어|English"></span><i data-i="chevron-down"></i>
+          </button>
+          <span class="divide"></span>
+          <a
+            class="btn"
+            id="codex"
+            href="https://github.com/sar1241/game-sfx-skill#설치"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-i="square-terminal"></i><span data-t="Codex 스킬|Codex Skill"></span
+            ><i data-i="arrow-up-right"></i
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <div class="layout">
+      <aside id="library">
+        <div class="tabs">
+          <button id="presets" class="chosen">
+            <i data-i="library"></i><span data-t="프리셋|Presets"></span>
+          </button>
+          <button id="saved">
+            <i data-i="bookmark"></i><span data-t="보관함|My sounds"></span>
+          </button>
+          <button id="closeLib" class="mobile icon" data-tip="닫기|Close">
+            <i data-i="x"></i>
+          </button>
+        </div>
+        <div class="find">
+          <i data-i="search"></i><input id="search" type="search" maxlength="60" /><kbd>/</kbd>
+        </div>
+        <div class="filters">
+          <select id="category" aria-label="Category"></select
+          ><i data-i="chevron-down"></i>
+          <button class="icon" id="favorites" data-tip="즐겨찾기|Favorites">
+            <i data-i="heart"></i>
+          </button>
+          <button class="icon" id="import" data-tip="설계도 불러오기|Open design">
+            <i data-i="folder-open"></i>
+          </button>
+        </div>
+        <div class="resultCount" id="count"></div>
+        <div id="rows"></div>
+      </aside>
+      <div id="shade"></div>
+      <main>
+        <button id="browse" class="mobile btn">
+          <i data-i="library"></i><span data-t="프리셋 및 보관함|Presets and saved sounds"></span
+          ><i data-i="chevron-right"></i>
+        </button>
+        <div class="heading">
+          <div class="title">
+            <h1 id="name"></h1>
+            <button class="icon" id="rename" data-tip="이름 바꾸기|Rename">
+              <i data-i="pencil"></i>
+            </button>
+          </div>
+          <div class="actions">
+            <button id="vary" class="btn">
+              <i data-i="dices"></i><span data-t="랜덤 변주|Randomize"></span>
+            </button>
+            <button id="save" class="btn">
+              <i data-i="bookmark"></i><span data-t="저장|Save"></span>
+            </button>
+            <button id="export" class="btn primary">
+              <i data-i="download"></i><span data-t="다운로드|Download"></span
+              ><i data-i="chevron-down"></i>
+            </button>
+          </div>
+        </div>
+        <section id="player" class="panel">
+          <div id="sky">
+            <canvas
+              id="wave"
+              role="slider"
+              tabindex="0"
+              aria-label="Playback position"
+              aria-valuemin="0"
+            ></canvas>
+            <div class="needle"></div>
+            <div id="ticks"></div>
+          </div>
+          <div class="transport">
+            <button
+              id="play"
+              class="primary round"
+              data-tip="재생 / 일시정지 (Space)|Play / pause (Space)"
+            >
+              <i data-i="play"></i>
+            </button>
+            <button id="rewind" class="icon" data-tip="처음으로|Rewind">
+              <i data-i="skip-back"></i>
+            </button>
+            <button id="repeat" class="icon" data-tip="반복 재생|Repeat">
+              <i data-i="repeat-2"></i>
+            </button>
+            <div class="time">
+              <strong id="elapsed">0:00.00</strong><span>/</span><span id="total"></span>
+            </div>
+            <div class="spacer"></div>
+            <div class="metadata">
+              <span id="channels"></span><span>48 kHz</span><span>24 bit</span>
+            </div>
+            <button id="mute" class="icon" data-tip="미리듣기 음소거|Mute preview">
+              <i data-i="volume-2"></i>
+            </button>
+            <input
+              id="volume"
+              type="range"
+              min="0"
+              max="100"
+              value="75"
+              aria-label="Preview volume"
+            />
+          </div>
+        </section>
+        <div class="panels">
+          <section class="panel controls">
+            <div class="cap">
+              <h2>
+                <i data-i="sliders-horizontal"></i><span data-t="사운드 조정|Sound controls"></span>
+              </h2>
+              <button id="reset">
+                <i data-i="rotate-ccw"></i><span data-t="초기화|Reset"></span>
+              </button>
+            </div>
+            <div id="knobs"></div>
+          </section>
+          <section class="panel mixer">
+            <div class="cap">
+              <h2>
+                <i data-i="layers"></i><span data-t="레이어|Layers"></span
+                ><small id="layerCount"></small>
+              </h2>
+              <button id="add"><i data-i="plus"></i><span data-t="추가|Add"></span></button>
+            </div>
+            <div id="tracks"></div>
+          </section>
+        </div>
+        <div class="foot">
+          <button id="undo" class="icon" data-tip="실행 취소|Undo"><i data-i="undo-2"></i></button>
+          <button id="redo" class="icon" data-tip="다시 실행|Redo"><i data-i="redo-2"></i></button>
+          <span class="divide"></span>
+          <button id="seed"><span data-t="시드|Seed"></span><b id="seedValue"></b></button>
+          <div class="spacer"></div>
+          <button id="design">
+            <i data-i="file-json"></i><span data-t="설계도 저장|Save design"></span>
+          </button>
+          <button id="load">
+            <i data-i="folder-open"></i><span data-t="불러오기|Import"></span>
+          </button>
+        </div>
+      </main>
+    </div>
+    <input hidden type="file" id="file" accept=".json,application/json" />
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="cap">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" class="icon" data-tip="닫기|Close"><i data-i="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

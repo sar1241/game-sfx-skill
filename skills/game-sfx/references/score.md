@@ -68,3 +68,6 @@ A short pneumatic latch with an air leak and a sliding piston can be built entir
 - Active RMS uses 20 ms blocks within 30 dB of the strongest block. This is a mixing aid. Compare by ear at the actual trigger cadence. Test for masking, clipped tails and phase cancellation in mono.
 - A loop renders up to 350 ms extra and folds it onto the start with an equal-power crossfade. Prefer stationary beds with layers reaching the end. Place timed accents away from the seam. The manifest's boundary step compares the last and first sample. The check flags anomalous jumps but cannot judge the rhythm of a repetition.
 - Enable full-file looping in the game engine. No loop markers are embedded. Try a runtime shuffle bag for footsteps. Avoid applying spatialization twice. Convert compressed game copies from masters and test loop joins after decoding.
+
+
+Keep Python scores below 2 MiB and labels at most 256 characters. Split batches above 1 GiB of PCM or 64 MiB when embedding the player.

@@ -1,4 +1,21 @@
-# Game SFX
+# Game SFX Studio
+
+**[브라우저에서 효과음 만들기 →](https://sar1241.github.io/game-sfx-skill/)** · [Codex 스킬 설치](#설치) · [보안 안내](SECURITY.md)
+
+로그인 없이 효과음을 만들고 게임에 가져가세요. 한국어와 영어를 지원하며 모바일에서는 상단의 **프리셋 및 보관함**을 눌러 시작합니다.
+
+[![검 휘두르기 프리셋의 파형과 세 가지 레이어가 표시된 스튜디오](examples/studio.png)](https://sar1241.github.io/game-sfx-skill/)
+
+## 브라우저에서 사용하기
+
+1. **프리셋을 선택해 들어보세요.** 40개 기본 효과음마다 기본형과 네 가지 변주가 있어 200개 중에서 고를 수 있습니다. 스페이스바로 재생과 일시정지를 전환합니다.
+2. **소리를 바꿔 보세요.** 슬라이더 옆 숫자를 누르면 정확한 값을 입력할 수 있습니다. 레이어 옆 설정 버튼을 누르면 재질, 위치, 음높이, 시작 시점과 길이를 정할 수 있습니다. 사인파, 삼각파, 사각파, 노이즈도 합쳐 총 8개 레이어까지 쓸 수 있습니다.
+3. **마음에 드는 설정을 보관하세요.** 랜덤 변주와 실행 취소로 비교할 수 있습니다. 보관함은 현재 브라우저에 저장됩니다. 다른 기기나 Codex로 옮길 때는 **설계도 저장**으로 JSON을 받아 두세요.
+4. **다운로드를 누르세요.** WAV 16·24비트, OGG Vorbis, MP3 또는 WAV 5개와 설계도가 든 ZIP을 내보낼 수 있습니다. 모노와 스테레오를 지원합니다. 반복 버튼은 미리듣기용입니다. 배경음을 이어 붙이려면 다운로드 창에서 루프 파일을 선택하고 엔진에서도 전체 구간 반복을 켜세요.
+
+한 번에 0.05~15초를 합성합니다. 미리듣기 음량은 내보내는 파일에 영향을 주지 않습니다. 웹용 파일 변환기와 글꼴의 [출처와 라이선스](docs/vendor/NOTICE.txt)를 확인할 수 있습니다.
+
+## Codex에서 사용하기
 
 한국어로 게임 속 동작을 설명하면 Codex가 소리를 설계하고 Python으로 직접 합성하는 스킬입니다. 짧은 버튼 소리부터 전투 타격음, 반복 재생되는 환경음까지 만들 수 있습니다. 필요한 패키지를 설치한 뒤에는 **인터넷 연결, 오디오 API 키, 녹음 샘플, GPU 없이** 렌더링합니다.
 
@@ -24,7 +41,19 @@ $skill-installer https://github.com/sar1241/game-sfx-skill/tree/main/skills/game
 
 직접 설치할 때는 [skills/game-sfx](skills/game-sfx) 폴더 전체를 게임 프로젝트의 `.agents/skills/game-sfx/` 또는 개인용 `~/.agents/skills/game-sfx/`에 복사합니다. 복사 후 `game-sfx/SKILL.md`가 바로 보여야 합니다. 스킬 목록에 보이지 않으면 Codex를 다시 시작합니다.
 
-Python 3.10 이상, NumPy와 SciPy가 필요합니다. 첫 실행 때 Codex에 프로젝트 가상환경을 사용해 의존성도 설치해 달라고 요청할 수 있습니다. Codex 자체를 사용하는 데 필요한 계정과 네트워크는 로컬 오디오 합성과 별개입니다.
+**웹 설계도**는 설치한 스킬에 파일을 첨부하고 다음처럼 요청하세요.
+
+> $game-sfx 첨부한 Studio 설계도를 그대로 WAV로 만들고, 금속 소리만 20% 줄인 버전도 별도로 만들어 줘. 두 버전의 설계도를 함께 저장해 줘.
+
+스튜디오와 같은 렌더러에는 Node.js 18 이상이 필요하며 npm 의존성은 없습니다. 기존 Python 모드는 그대로 사용할 수 있습니다. 웹용 `game-sfx/1`과 일괄 제작용 Python `cues`는 서로 다른 형식입니다.
+
+```sh
+node skills/game-sfx/scripts/studio.js list
+node skills/game-sfx/scripts/studio.js preset slash sword.json
+node skills/game-sfx/scripts/studio.js render sword.json sword.wav
+```
+
+**기존 일괄 제작 모드**에는 Python 3.10 이상, NumPy와 SciPy가 필요합니다. 첫 실행 때 Codex에 프로젝트 가상환경을 사용해 의존성도 설치해 달라고 요청할 수 있습니다. Codex 자체를 사용하는 데 필요한 계정과 네트워크는 로컬 오디오 합성과 별개입니다.
 
 ## 원하는 소리를 설명하는 법
 
@@ -74,9 +103,12 @@ python -m venv .venv
 
 ## 개발 및 검사
 
+웹 앱은 빌드 과정 없이 GitHub Pages가 `main`의 `/docs`에서 배포합니다. 로컬 확인에는 `python -m http.server 3000 --directory docs --bind 127.0.0.1`을 사용하세요. 브라우저에서 `http://127.0.0.1:3000/`을 엽니다. 브라우저 엔진을 수정하면 `docs/studio.js`와 `skills/game-sfx/scripts/studio.js`를 동기화하고 스킬 ZIP을 갱신하세요.
+
 [합성 파라미터와 설계 예제](skills/game-sfx/references/score.md)에서 사용자 정의 파형과 필터 설정을 확인할 수 있습니다. 테스트는 합성, 재현성, 파일 손상, 루프 경계 및 네트워크 없는 렌더링을 점검합니다. 수치 검사는 실제 게임에서의 청취 평가와 함께 사용하세요.
 
 ```sh
+node --test tests/studio.test.js
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/python examples/reel.py out/harbor out/preview.wav
 ```

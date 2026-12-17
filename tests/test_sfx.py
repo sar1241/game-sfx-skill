@@ -124,6 +124,17 @@ class TestRenderer(unittest.TestCase):
         self.assertIn("nonzero endpoint", sfx.audit(path)["issues"])
         self.assertIn("less than 1 dB headroom", sfx.audit(path)["issues"])
 
+    def test_bounds_before_render(self):
+        path = self.directory / "plan.json"
+        path.write_bytes(b"{}" + b" " * 1000)
+        with self.assertRaisesRegex(ValueError, "too large"):
+            sfx.load_json(path, 100)
+        pack = cue("wind", variants=16, loop=True)
+        pack["duration"] = 30
+        with self.assertRaisesRegex(ValueError, "budget"):
+            sfx.write_pack({"cues": [pack]}, self.directory / "large", True)
+        self.assertFalse((self.directory / "large").exists())
+
     def test_bad_designs(self):
         for bad in [
             {},

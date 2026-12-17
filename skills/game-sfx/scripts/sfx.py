@@ -47,7 +47,21 @@ def read_wav(path):
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    fingerprint = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(65536), b""):
+            fingerprint.update(block)
+    return fingerprint.hexdigest()
+
+
+def load_json(path, limit):
+    if not path.is_file():
+        raise ValueError("expected a regular file")
+    with path.open("rb") as stream:
+        raw = stream.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("JSON input too large, split the design into smaller batches")
+    return json.loads(raw.decode("utf-8-sig"))
 
 
 def audit(path, loop=False):
@@ -91,7 +105,7 @@ def save_json(path, data):
 
 
 def check_pack(folder):
-    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    manifest = load_json(folder / "manifest.json", 4 * 1024**2)
     records = {entry["file"]: entry for entry in manifest["files"]}
     paths = sorted(folder.glob("*.wav"))
     if not paths or set(records) != {p.name for p in paths}:
@@ -108,6 +122,13 @@ def check_pack(folder):
 
 def write_pack(plan, target, with_player=False):
     validate(plan)
+    # The portable player embeds the complete batch as base64 in memory.
+    pcm_size = sum(
+        round(c["duration"] * RATE) * c.get("channels", 2) * 3 * c.get("variants", 1)
+        for c in plan["cues"]
+    )
+    if pcm_size > (64 if with_player else 1024) * 1024**2:
+        raise ValueError("PCM budget exceeded, split the batch or omit --player")
     if target.exists():
         raise ValueError(f"choose a new output directory, {target} already exists")
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -171,7 +192,7 @@ def main():
     if args.action == "list":
         print(", ".join(sorted(VOICES)), "\nCustom: tone, noise")
     elif args.action == "render":
-        plan = json.loads(args.plan.read_text(encoding="utf-8-sig"))
+        plan = load_json(args.plan, 2 * 1024**2)
         files = write_pack(plan, args.out, args.player)
         print(f"{len(files)} verified WAV files in {args.out}")
     elif args.path.is_dir():
@@ -186,5 +207,5 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (ValueError, KeyError, TypeError, OSError, EOFError, wave.Error) as exc:
+    except (ValueError, KeyError, TypeError, OSError, RecursionError, EOFError, wave.Error) as exc:
         sys.exit(f"game-sfx: {exc}")
