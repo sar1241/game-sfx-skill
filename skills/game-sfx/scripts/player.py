@@ -28,8 +28,12 @@ def build(folder, plan, files, read_wav):
                 "loop": record["loop"],
             }
         )
-    template = Path(__file__).resolve().parents[1] / "assets" / "player.html"
+    skill = Path(__file__).resolve().parents[1]
+    template = (skill / "assets/player.html").read_text(encoding="utf-8")
+    # The player can be shared as a standalone copy of the software.
+    license_text = (skill / "LICENSE").read_text(encoding="utf-8")
     data = json.dumps(tracks, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     (folder / "listen.html").write_text(
-        template.read_text(encoding="utf-8").replace("/*TRACKS*/[]", data), encoding="utf-8"
+        template.replace("/*TRACKS*/[]", data) + f"\n<!-- Player code\n{license_text}-->\n",
+        encoding="utf-8",
     )

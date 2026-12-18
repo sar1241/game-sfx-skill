@@ -778,6 +778,17 @@ dialog::backdrop,
   color: var(--purple);
   text-decoration: underline;
 }
+#content .audioTerms {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--tint);
+  color: #48416a;
+  word-break: keep-all;
+}
+#content .audioTerms a {
+  font-weight: 700;
+  color: #5732bf;
+}
 #content label {
   font-size: 14px;
   color: #555773;

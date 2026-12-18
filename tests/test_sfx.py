@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZipFile
 
 import numpy as np
 from scipy.io import wavfile
@@ -17,7 +18,8 @@ import design
 import sfx
 from voices import RATE, VOICES
 
-SKILL = Path(__file__).resolve().parents[1] / "skills/game-sfx"
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "skills/game-sfx"
 
 
 def cue(kind="hit", **kwargs):
@@ -89,6 +91,20 @@ class TestRenderer(unittest.TestCase):
         np.testing.assert_array_equal(pcm / 2147483648, sfx.read_wav(path)[:, 0])
         self.assertEqual(path.stat().st_size % 2, 0)
 
+    def test_license_copies(self):
+        code = (ROOT / "LICENSE").read_bytes()
+        audio = (ROOT / "docs/audio-license.txt").read_bytes()
+        self.assertEqual((SKILL / "LICENSE").read_bytes(), code)
+        self.assertEqual((SKILL / "audio-license.txt").read_bytes(), audio)
+        with ZipFile(ROOT / "downloads/game-sfx.zip") as skill:
+            self.assertEqual(skill.read("game-sfx/LICENSE"), code)
+            self.assertEqual(skill.read("game-sfx/audio-license.txt"), audio)
+        with ZipFile(ROOT / "downloads/harbor-wav.zip") as sounds:
+            self.assertEqual(sounds.read("harbor/audio-license.txt"), audio)
+        with ZipFile(ROOT / "downloads/harbor-player.zip") as player:
+            self.assertEqual(player.read("LICENSE"), code)
+            self.assertEqual(player.read("audio-license.txt"), audio)
+
     def test_pack_and_player_without_network(self):
         plan = json.loads((SKILL / "assets/example.json").read_text())
         plan["cues"][0]["label"] = "</script><script>alert(1)</script>"
@@ -100,6 +116,13 @@ class TestRenderer(unittest.TestCase):
         html = (a / "listen.html").read_text()
         self.assertEqual(html.count("data:audio/wav;base64,"), 4)
         self.assertEqual(html.count("</script>"), 1)
+        self.assertIn((SKILL / "LICENSE").read_text(), html)
+        self.assertIn("CC0 1.0", html)
+        for folder in (a, b):
+            self.assertEqual(
+                (folder / "audio-license.txt").read_bytes(),
+                (SKILL / "audio-license.txt").read_bytes(),
+            )
         self.assertFalse((b / "listen.html").exists())
         for record in files:
             path = a / record["file"]

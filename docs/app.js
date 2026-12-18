@@ -944,11 +944,36 @@
         ),
       ),
     )
+  function licenseLink(href, text) {
+    const link = el('a', '', text)
+    link.href = href
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    return link
+  }
+  const audioRights = [
+    '기본·생성 효과음은 무료로 상업적 이용, 수정, 재배포가 가능합니다. 출처 표기는 필요 없습니다.',
+    'Use, edit and redistribute preset and generated sounds for free, even commercially. No credit required.',
+  ]
+  const audioScope = [
+    '프로젝트가 보유한 음원 권리에만 적용됩니다.',
+    'Covers only the project’s rights in the audio.',
+  ]
+  function audioTerms() {
+    const notice = el('p', 'audioTerms', t(...audioRights))
+    notice.append(el('br'), licenseLink('audio-license.txt', 'CC0 1.0'), ' · ', t(...audioScope))
+    return notice
+  }
   $('guide').onclick = () => {
-    const legal = el('a', '', t('오픈소스 라이선스', 'Open source licenses'))
-    legal.href = 'vendor/NOTICE.txt'
-    legal.target = '_blank'
-    legal.rel = 'noopener'
+    const legal = el('p')
+    legal.append(
+      licenseLink(
+        'https://github.com/sar1241/game-sfx-skill/blob/main/LICENSE',
+        t('프로젝트 코드 · MIT', 'Project code · MIT'),
+      ),
+      ' · ',
+      licenseLink('vendor/NOTICE.txt', t('외부 구성 요소 라이선스', 'Third-party licenses')),
+    )
     modal(
       t('스튜디오 사용법', 'Studio guide'),
       el(
@@ -983,6 +1008,7 @@
           '4. Download in your preferred format and channel layout. Try mono for positional sounds and stereo for ambience.',
         ),
       ),
+      audioTerms(),
       legal,
     )
   }
@@ -1083,6 +1109,20 @@
               )
               await new Promise((resolve) => setTimeout(resolve, 0))
             }
+            const terms = [
+              'Game SFX Studio · CC0 1.0 Universal (CC0-1.0)',
+              'https://creativecommons.org/publicdomain/zero/1.0/',
+              '',
+              audioRights[0],
+              audioScope[0],
+              '',
+              audioRights[1],
+              audioScope[1],
+              '',
+              'https://sar1241.github.io/game-sfx-skill/audio-license.txt',
+              '',
+            ].join('\n')
+            files.push(['audio-license.txt', new TextEncoder().encode(terms)])
             if (go.isConnected) download(packFiles(files), stem + '.zip')
           } else {
             const blob = await encodeSound(data, fmt)
@@ -1116,6 +1156,7 @@
       label(t('채널', 'Channels'), channels),
       loop,
       feedback,
+      audioTerms(),
       go,
     )
   }

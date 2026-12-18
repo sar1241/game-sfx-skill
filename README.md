@@ -4,6 +4,10 @@
 
 로그인 없이 효과음을 만들고 게임에 가져가세요. 한국어와 영어를 지원하며 모바일에서는 상단의 **프리셋 및 보관함**을 눌러 시작합니다.
 
+**[효과음 CC0 1.0](docs/audio-license.txt)** · 누구나 무료로 상업적 이용, 수정, 재배포가 가능합니다. 출처 표기는 필요 없습니다. [프로젝트 코드 MIT](LICENSE)
+
+**[Audio under CC0 1.0](docs/audio-license.txt)** · Free for commercial use, editing and redistribution. No credit required. [Code under MIT](LICENSE)
+
 [![검 휘두르기 프리셋의 파형과 세 가지 레이어가 표시된 스튜디오](examples/studio.png)](https://sar1241.github.io/game-sfx-skill/)
 
 **바로 들어보기** · [칼날 맞부딪힘](https://sar1241.github.io/game-sfx-skill/?sound=parry) · [검 뽑기](https://sar1241.github.io/game-sfx-skill/?sound=draw) · [나무문 열기](https://sar1241.github.io/game-sfx-skill/?sound=wooddoor) · [눈 밟기](https://sar1241.github.io/game-sfx-skill/?sound=snow) · [까마귀 울음](https://sar1241.github.io/game-sfx-skill/?sound=crow)
@@ -101,15 +105,30 @@ python -m venv .venv
 | `*_01.wav`, `*_02.wav` 등 | 48 kHz, 24비트 PCM 원본. 위치가 있는 발소리는 모노, 환경음은 스테레오로 제작했습니다. |
 | `design.json` | 수정 가능한 설계도. 바꾼 뒤 새 출력 폴더를 지정해 다시 생성합니다. |
 | `manifest.json` | 파일별 피크 추정값, RMS, 길이, 채널, 루프 여부, SHA-256, 생성 코드 해시와 패키지 버전입니다. |
+| `audio-license.txt` | 한국어와 영어로 된 음원 이용 안내와 CC0 1.0 전문입니다. |
 | `listen.html` | `--player`를 붙였을 때 만드는 오프라인 플레이어입니다. |
 
 엔진에는 필요한 WAV만 가져오세요. 반복 환경음은 엔진에서 파일 전체 구간 루프를 켜고, 발소리는 직전과 다른 버전을 골라 재생하세요. 기본 피크 상한은 −3 dB입니다. 여러 효과음이 겹칠 때는 게임 내에서 버스 레벨을 조정하세요.
 
 ## 음원 출처와 상업용 프로젝트
 
-번들 렌더러는 수식으로 계산한 파형과 시드 기반 노이즈에서 시작합니다. 외부 음원, 유료 합성 서비스, 학습 모델을 사용하지 않으므로 그 서비스의 음원 이용 약관이나 요금제에 의존하지 않습니다. 생성 이력은 설계도와 매니페스트에 남습니다. 게임에 별도로 추가하는 음원과 다른 저작물의 권리는 따로 확인하세요. 이 설명은 개별 결과물에 대한 법률적 보증을 제공하지 않습니다.
+**효과음** · 기본 효과음 200개와 모든 스타일·변주, 웹 스튜디오와 Codex 스킬로 생성한 음원, 항구 샘플과 데모 음원에 대해 sar1241이 보유한 권리에 [CC0 1.0](docs/audio-license.txt)을 적용합니다. 누구나 허락을 받거나 사용료·로열티를 내거나 출처를 표기할 필요 없이 유료 게임, 수익화 영상, 광고에 사용할 수 있습니다. 음원 자체를 수정하거나 재배포하고 판매해도 됩니다.
+
+**사용자 창작물** · 직접 추가한 부분의 권리는 그대로 유지됩니다. 게임, 영상, 편집본을 공개하거나 CC0로 배포할 의무가 없습니다. 외부에서 가져온 음원과 다른 저작물의 권리는 따로 확인하세요.
+
+**코드** · 프로젝트 코드와 문서에는 [MIT 라이선스](LICENSE)가 적용됩니다. 코드 사본이나 상당 부분을 배포할 때는 저작권 및 허가 고지를 포함하세요. 효과음만 사용할 때는 이 고지가 필요 없습니다. 글꼴, 아이콘, 인코더 등은 [각 구성 요소의 라이선스](docs/vendor/NOTICE.txt)를 따릅니다.
+
+번들 렌더러는 수식으로 계산한 파형과 시드 기반 노이즈에서 시작합니다. 외부 음원, 유료 합성 서비스, 학습 모델을 사용하지 않으므로 그 서비스의 음원 이용 약관이나 요금제에 의존하지 않습니다. 생성 이력은 설계도와 매니페스트에 남습니다. 이 설명은 개별 결과물에 대한 법률적 보증을 제공하지 않습니다.
 
 **벌떼 접근의 참고 자료** · [YleArkisto의 꿀벌 현장 녹음](https://freesound.org/people/YleArkisto/sounds/263673/) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))을 듣고 날갯짓의 주파수 분포와 가까이 지나가는 소리의 변화를 살폈습니다. 합성 엔진은 벌마다 속도와 위치를 따로 계산합니다. 녹음 샘플은 코드와 출력 파일에 들어 있지 않습니다.
+
+## Commercial use and licensing
+
+**Audio** · sar1241 dedicates all rights they hold in the sounds of the 200 presets, styles and variations, web and Codex skill audio outputs, and sample and demo audio to the public domain under [CC0 1.0](docs/audio-license.txt). Anyone may use the sounds in paid games, monetized videos and ads, or edit, redistribute and sell them, without permission, fees, royalties or attribution.
+
+**Your work** · You keep your rights in your contributions. You do not have to publish your game, video or edits or release them under CC0. Check the rights to any third-party material you add.
+
+**Code** · The project code and documentation use the [MIT License](LICENSE). Include the copyright and permission notices with copies or substantial portions of the software. Audio alone requires no such notice. Fonts, icons and encoders retain [their own licenses](docs/vendor/NOTICE.txt).
 
 ## 개발 및 검사
 

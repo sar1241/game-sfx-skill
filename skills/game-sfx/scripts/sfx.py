@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import platform
+import shutil
 import sys
 import tempfile
 import wave
@@ -137,6 +138,7 @@ def write_pack(plan, target, with_player=False):
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         folder = Path(tmp) / "batch"
         folder.mkdir()
+        shutil.copyfile(base.parent / "audio-license.txt", folder / "audio-license.txt")
         save_json(folder / "design.json", plan)
         files = []
         for cue in plan["cues"]:
