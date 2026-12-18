@@ -261,3 +261,34 @@ test('The stream has continuous flow without isolated loud pops', () => {
     }
   }
 })
+
+test('The swarm retains the wingbeat and stronger second harmonic across styles', () => {
+  // Estimate band energy on a 10 Hz grid with a Goertzel filter per bin.
+  function band(samples, low, high) {
+    const n = S.RATE / 10
+    let sum = 0
+    for (let hz = Math.ceil(low / 10) * 10; hz < high; hz += 10) {
+      const coeff = 2 * Math.cos((2 * Math.PI * hz) / S.RATE)
+      for (let start = 0; start + n <= samples.length; start += n) {
+        let a = 0,
+          b = 0
+        for (let i = start; i < start + n; i++) {
+          const y = samples[i] + coeff * a - b
+          b = a
+          a = y
+        }
+        sum += a * a + b * b - coeff * a * b
+      }
+    }
+    return sum
+  }
+  for (const [style] of S.styles.entries()) {
+    const x = mono('swarm', style)
+    const pitch = 2 ** (S.preset('swarm', style).pitch / 12)
+    const fundamental = band(x, 180 * pitch, 290 * pitch)
+    const second = band(x, 360 * pitch, 580 * pitch)
+    const upper = band(x, 590 * pitch, 860 * pitch)
+    assert.ok(second > fundamental && second < 4 * fundamental, 'style ' + style)
+    assert.ok(fundamental > 1.5 * upper, 'style ' + style)
+  }
+})

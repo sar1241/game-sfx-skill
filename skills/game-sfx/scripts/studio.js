@@ -136,6 +136,8 @@ const GameSFX = (() => {
     rustle: ['가랑잎 마찰', 'Leaf rustle'],
     kindling: ['장작 불꽃', 'Popping logs'],
     insects: ['풀벌레 합창', 'Insect chorus'],
+    beeCloud: ['꿀벌 무리', 'Honeybee swarm'],
+    beePass: ['꿀벌 지나가기', 'Honeybee flyby'],
     wingbeat: ['곤충 날갯짓', 'Insect wings'],
     comb: ['오르골 금속 빗살', 'Music box tine'],
     chimeBell: ['주물 종 울림', 'Cast bell'],
@@ -310,7 +312,7 @@ const GameSFX = (() => {
     ['midnight', '밤의 귀뚜라미', 'Night Crickets', 4, 'leaf', 5.3, 9, [['insects', 48, 0, -1], ['wind', 56, 0, -3], ['rustle', 20, 28, 2, 87, 46]]],
     ['owl', '부엉이 울음', 'Owl Call', 4, 'feather', 1.87, 38, [['owl', 68], ['wind', 22, 0, -3], ['draft', 31, 0, -8, 24], ['draft', 28, 35, -9, 71], ['owl', 19, 1, 1, 95, 21]]],
     ['pond', '연못의 개구리', 'Frog Pond', 4, 'drop', 6.5, 18, [['insects', 32, 0, -3], ['frog', 68, 8, -3, 9, -33], ['frog', 58, 36, 0, 13, 52], ['frog', 51, 52, 5, 17, 39], ['frog', 61, 73, -4, 38, -27], ['rill', 27, 0, 1]]],
-    ['swarm', '벌떼 접근', 'Bee Swarm', 4, 'leaf', 2.25, 7, [['wingbeat', 66, 0, 3, 97, -47], ['wingbeat', 47, 11, -2, 95, 24], ['wingbeat', 45, 23, -1, 89, 57], ['buzz', 36, 38, 2, 88, -31, 1]]],
+    ['swarm', '벌떼 접근', 'Bee Swarm', 4, 'leaf', 2.25, 7, [['beeCloud', 78], ['beePass', 39, 7, 0, 63, -31], ['beePass', 50, 34, 1, 68, 25], ['beePass', 50, 59, -2, 96, -14]]],
     ['crow', '까마귀 울음', 'Crow Call', 4, 'feather', 1.29, 27, [['caw', 75, 0, 0, 35], ['caw', 68, 48, -2, 63, 11], ['wind', 16, 0, 0]]],
     ['rockfall', '낙석', 'Rockfall', 4, 'axe', 2.63, 35, [['rumble', 78, 0, -2], ['gravel', 61, 0, -6, 79], ['boulder', 78, 12, -3, 38, -36], ['boulder', 68, 24, 1, 26, 38], ['boulder', 98, 41, -8, 64, 7], ['boulder', 64, 65, 2, 62, 47], ['gravel', 52, 49, -3, 93]]],
     ['grotto', '수중 동굴', 'Underwater Grotto', 4, 'wave', 6.0, 51, [['wind', 35, 0, -12], ['bubbles', 56, 0, -5], ['bubbles', 64, 0, 6, 92, -34], ['droplet', 37, 61, -11, 24, 42]]],
@@ -1152,6 +1154,85 @@ const GameSFX = (() => {
               )
             }
           }
+        }
+        break
+      }
+      case 'beeCloud':
+      case 'beePass': {
+        // Many independent flight paths form a distant, continuous buzz.
+        // A nearby bee swings past the listener and changes bearing faster.
+        const near = k === 'beePass'
+        const count = near ? 1 : 16
+        const low = coeff(780),
+          high = coeff(8400)
+        for (let j = 0; j < count; j++) {
+          // Stagger the flight rates around 235 Hz, with independent drift.
+          const root = (near ? 233 : 206 + (57 * (j + rnd())) / count) * pitch
+          const center = near ? 0.42 + 0.26 * rnd() : 0.18 + 0.8 * rnd()
+          const width = near ? 0.093 + 0.069 * rnd() : 0.19 + 0.45 * rnd()
+          const pan = rnd() * 1.44 - 0.72
+          const direction = rnd() < 0.5 ? -1 : 1
+          let phase = TAU * rnd()
+          let rate = 1,
+            gain = 0.68
+          let targetRate = 1,
+            targetGain = 0.8,
+            next = 0
+          let air = 0,
+            body = 0
+          for (let i = 0; i < n; i++) {
+            if (i >= next) {
+              targetRate = 1 + (rnd() - 0.5) * (near ? 0.154 : 0.11)
+              targetGain = 0.34 + 0.66 * rnd()
+              next = i + Math.round((0.026 + 0.1 * rnd()) * RATE)
+            }
+            rate += 0.0013 * (targetRate - rate)
+            gain += 0.00084 * (targetGain - gain)
+            const u = i / n
+            const x = (u - center) / width
+            const proximity = 1 / Math.sqrt(1 + x * x)
+            const bearing = x * proximity
+            const motion = near ? 1 - 0.056 * bearing : 1
+            phase += (TAU * root * motion * (rate + 0.084 * (rnd() - 0.5))) / RATE
+            const a = Math.sin(phase),
+              b = Math.cos(phase)
+            const h2 = 2 * a * b,
+              h3 = 2 * b * h2 - a
+            const h4 = 2 * b * h3 - h2,
+              h5 = 2 * b * h4 - h3,
+              h6 = 2 * b * h5 - h4
+            const h7 = 2 * b * h6 - h5
+            const h9 = root < 2000 ? h3 * (3 - 4 * h3 * h3) : 0
+            const white = rnd() * 2 - 1
+            air += high * (white - air)
+            body += low * (air - body)
+            // The two wing strokes produce a strong second harmonic.
+            // Irregular air pulses add texture around the upper partials.
+            const sound =
+              0.77 * a +
+              h2 +
+              0.414 * h3 +
+              0.29 * h4 +
+              0.41 * h5 +
+              0.31 * h6 +
+              0.185 * h7 +
+              0.152 * h9 +
+              (air - body) *
+                (near ? 1.99 : 2.29) *
+                (0.81 + 0.21 * proximity) *
+                (1 + 0.73 * h2 + 0.23 * h4)
+            const envelope = near ? proximity * proximity : 0.32 + 0.68 * proximity
+            const volume = envelope * gain * (near ? 1 : 0.21 + 0.79 * u * u)
+            const side = near ? 0.51 * bearing * direction : pan
+            const sample = sound * volume
+            out[0][i] += sample * (1 - side * 0.7)
+            out[1][i] += sample * (1 + side * 0.7)
+          }
+        }
+        for (let i = 0; i < n; i++) {
+          const w = Math.min(1, (21 * i) / n, (15 * (n - 1 - i)) / n)
+          out[0][i] *= w
+          out[1][i] *= w
         }
         break
       }

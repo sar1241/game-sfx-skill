@@ -23,6 +23,8 @@ Choose `slash` for a pass through the air, `parry` for steel striking steel, `dr
 
 To edit the action, adjust the layers that mark its timing. For example, move the three `shot` layers of `burst` to align the pressure fronts to three animation frames. Preserve the gaps. In `saw`, keep a short pause between the two `teeth` strokes. For `bowdraw`, keep `tension` building until the archer holds the string. The release is a separate event. In `brook`, use `rill` for steady water flowing over stones. In `rewind`, keep the `backspin` layer reversed to accelerate the clock ticks before the stop.
 
+For `swarm`, use `beeCloud` for the approaching group and `beePass` for individual bees flying past the listener. Move the passes independently with `start`, `span` and `pan`. For a distant colony, mute the passes. Keep older designs using `wingbeat` intact unless the user requests the new sound.
+
 When a sound matches a Studio event, link the base sound using `https://sar1241.github.io/game-sfx-skill/?sound=wooddoor` with the relevant ID. The link opens the factory sound. A saved design retains its own layer choices, even after the factory sound changes.
 
 Use the full JSON for exact settings. A seed alone does not store the randomized slider values.
