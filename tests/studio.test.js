@@ -292,3 +292,19 @@ test('The swarm retains the wingbeat and stronger second harmonic across styles'
     assert.ok(fundamental > 1.5 * upper, 'style ' + style)
   }
 })
+
+test('Lightning builds to one hit while the chain jumps left, right and back', () => {
+  for (const [style] of S.styles.entries()) {
+    const bolt = mono('thunder', style)
+    const peak = energy(bolt, 0.12, 0.2)
+    assert.ok(peak > 4 * energy(bolt, 0, 0.08))
+    assert.ok(peak > 3 * energy(bolt, 0.4, 0.52))
+    const [left, right] = S.render(S.preset('chainlight', style))
+    assert.ok(energy(left, 0, 0.08) > energy(right, 0, 0.08))
+    assert.ok(energy(right, 0.16, 0.24) > energy(left, 0.16, 0.24))
+    assert.ok(energy(left, 0.37, 0.45) > energy(right, 0.37, 0.45))
+    for (const ch of [left, right]) {
+      assert.ok(energy(ch, 0.37, 0.45) > 2 * energy(ch, 0.28, 0.36))
+    }
+  }
+})

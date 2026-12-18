@@ -125,6 +125,7 @@ const GameSFX = (() => {
     tension: ['팽팽해지는 줄', 'String tension'],
     braid: ['밧줄 마찰', 'Rope friction'],
     rill: ['흐르는 물', 'Running water'],
+    discharge: ['고전압 방전', 'High voltage discharge'],
     arc: ['전기 방전', 'Electric arc'],
     backspin: ['거꾸로 감기는 시계', 'Reversing clock'],
     joint: ['경첩 마찰', 'Hinge friction'],
@@ -187,7 +188,7 @@ const GameSFX = (() => {
     ['step', '나무 바닥 발소리', 'Wood Step', 3, 'boot', 0.32, 6, [['sole', 79, 0, 0, 81], ['panel', 72, 1, 4, 71], ['strain', 49, 7, 3, 90]]],
     ['sea', '해변의 파도', 'Ocean Waves', 4, 'wave', 9, 8, [['breaker', 88, 0, 0], ['gust', 29, 0, -2], ['spray', 34, 18, -4, 27, -37], ['spray', 37, 62, 1, 53, 38]]],
     ['spark', '별빛 가루', 'Stardust', 1, 'star', 1.54, 55, [['spark', 79], ['chime', 40, 4, 9], ['edge', 27, 2, 7]]],
-    ['thunder', '번개 마법', 'Lightning', 1, 'bolt', 1.3, 37, [['zap', 80, 0, -3, 51], ['crack', 72, 7], ['boom', 80, 12, -5], ['arc', 70, 0, 0, 23, -7], ['arc', 61, 30, -1, 28, 13], ['arc', 44, 53, 4, 12, -8]]],
+    ['thunder', '번개 마법', 'Lightning', 1, 'bolt', 1.3, 33, [['discharge', 73, 0, 3, 12, -13, 1], ['bladeAir', 62, 4, 1, 24], ['discharge', 95, 11, -2, 51, 9], ['boom', 61, 12, -6, 82], ['discharge', 54, 24, 6, 53, -23], ['arc', 49, 37, 6, 44, 15], ['rumble', 33, 12, -2, 68]]],
     ['rank', '레벨 업', 'Level Up', 2, 'star', 1.45, 34, [['reward', 73], ['spark', 40, 14, 2], ['power', 23, 0, 3, 51]]],
     ['portal', '포털 열기', 'Open Portal', 5, 'crystal', 1.31, 43, [['bowl', 51, 0, -5, 46, 0, 1], ['bladeAir', 76, 8, -9, 52, -38], ['choir', 47, 23, 2, 74, 31], ['bass', 65, 31, 2], ['laser', 42, 32, -6]]],
     ['punch', '주먹 타격', 'Punch', 0, 'boom', 0.35, 7, [['impact', 93, 2, 0, 93], ['cloth', 64, 0, -4, 48], ['clap', 70, 1, -7, 51], ['sole', 65, 3, -3, 79]]],
@@ -252,7 +253,7 @@ const GameSFX = (() => {
     ['alchemy', '연금술 반응', 'Alchemy', 1, 'potion', 1.37, 23, [['bubbles', 71, 0, 6], ['droplet', 61, 17, 2, 32], ['steam', 70, 31, 2], ['mallet', 67, 52, 3]]],
     ['rune', '룬 각인', 'Rune Inscription', 1, 'crystal', 1.56, 29, [['scrape', 59, 0, 6, 37], ['tick', 72, 20, -4, 28], ['scrape', 55, 26, 8, 32, 28], ['bowl', 80, 43, 3]]],
     ['gravity', '중력 붕괴', 'Gravity Collapse', 1, 'crystal', 1.87, 34, [['vector', 65, 0, 0, 72, 0, 0, 1330, 36], ['hum', 53, 9, -6, 72, 0, 1], ['boom', 88, 61, -6], ['zap', 38, 62, -7]]],
-    ['chainlight', '연쇄 번개', 'Chain Lightning', 1, 'bolt', 1.24, 26, [['zap', 81, 0, -2, 39, -70], ['zap', 73, 16, 3, 47, 53], ['crack', 66, 31, 3, 47], ['zap', 78, 37, 7, 57, -21], ['arc', 72, 0, 1, 15, -62], ['arc', 69, 17, 2, 24, 49], ['arc', 71, 39, 0, 55, -20]]],
+    ['chainlight', '연쇄 번개', 'Chain Lightning', 1, 'bolt', 1.24, 28, [['discharge', 92, 0, 1, 17, -57], ['discharge', 88, 16, 4, 22, 51], ['discharge', 95, 37, -2, 54, -14], ['discharge', 47, 8, 4, 11, 16, 1], ['discharge', 50, 26, 5, 14, -15, 1], ['boom', 48, 38, -3, 69, -7], ['discharge', 48, 53, 4, 53, 26]]],
     ['mist', '은신 연막', 'Smoke Veil', 1, 'cloud', 1.03, 25, [['report', 79, 0, 5, 30], ['steam', 83, 1, -7], ['cloth', 66, 2, 0, 59]]],
     ['dragon', '용의 숨결', 'Dragon Breath', 1, 'fang', 2.12, 33, [['snarl', 85, 0, -3, 57], ['steam', 74, 12, -8], ['fire', 96, 21, -6], ['logfire', 65, 27, 2]]],
     ['harpcast', '음유시인의 축복', 'Bard Blessing', 1, 'harp', 1.72, 41, [['pluck', 85, 0, 0, 57, -37], ['pluck', 80, 10, 4, 67, -15], ['pluck', 78, 22, 7, 75, 12], ['pluck', 84, 36, 12, 90, 38], ['chime', 51, 49, 7]]],
@@ -956,6 +957,86 @@ const GameSFX = (() => {
           tone(t, f, a * 1.31, d, -f * 0.093, d * 1.2, p, 0.33 * d, 5 * d)
           noise(t, f * 0.31, f * 2.3, a * 0.74, d * 1.96, d * 0.5, p, d * 7)
         })
+        break
+      }
+      case 'discharge': {
+        const dt = RATE / n // Convert seconds to a fraction of the layer duration.
+        // The air breaks down in several short branches. Each restrike
+        // excites a fine moving resonance through the ionised channel.
+        const strikes = [
+          [0, 1],
+          [0.032, 0.89],
+          [0.117, 0.67],
+          [0.26, 0.59],
+          [0.46, 0.49],
+          [0.64, 0.43],
+          [0.84, 0.21],
+        ]
+        for (const [start, gain] of strikes) {
+          const at = start ? start * (0.83 + 0.33 * rnd()) : 0
+          const p = rnd() - 0.5
+          noise(at, 860, 14600, 1.29 * gain, 0.007 * dt, 0.00014 * dt, p, 0.034 * dt)
+          noise(at, 410, 4100, 0.66 * gain, 0.013 * dt, 0.0001 * dt, p, 0.052 * dt)
+          many(10, (u, v, side) => {
+            const t = at + 0.13 * u ** 1.7
+            const d = (0.0007 + 0.0026 * v) * dt
+            const g = gain * (1 - u * 0.65)
+            noise(t, 2400, 16900, g * 0.87, d, d * 0.04, side, d * 4)
+            tone(t, 1990 + v * 2800, 0.64 * g, d, 3600, 0.67 * d, side, d * 0.09, d * 4)
+          })
+        }
+        noise(0, 1540, 13500, 0.82, 0.21, 0.045)
+        noise(0.11, 610, 5800, 0.52, 0.19, 0.07)
+        // A low-pass feedback comb sweeps the noise between strikes.
+        for (const channel of out) {
+          let last = 0
+          const offset = rnd()
+          for (let i = 0; i < n; i++) {
+            const u = i / n
+            const hz =
+              1480 +
+              804 * (1 - u) ** 4 +
+              298 * Math.sin(27 * u + offset) +
+              322 * Math.cos(49 * u + offset)
+            const pos = i - clamp(RATE / (hz * pitch), 2, 800)
+            if (pos < 0) continue
+            const j = Math.floor(pos)
+            const delayed = channel[j] + (pos - j) * (channel[j + 1] - channel[j])
+            last += 0.74 * (delayed - last)
+            channel[i] += 0.72 * last
+          }
+        }
+        for (const f of [967, 1440, 2380, 3760]) {
+          const side = rnd() - 0.5
+          tone(0.004, f, 0.108, 0.037, 1.25 * f, 0.021, side, 0.01, 0.25)
+          tone(0.055, f * 1.13, 0.066, 0.092, -f * 0.62, 0.069, -side, 0.013, 0.39)
+        }
+        // Discontinuous current with a noisy high-frequency edge.
+        let phase = 0,
+          step = 1,
+          level = 1
+        const base = 184 * drift * pitch
+        add(0, 1, 0.62, 0.4, 0.012, 0, (u) => {
+          phase += (TAU * base * step) / RATE
+          if (phase >= TAU) {
+            phase -= TAU
+            step = 0.92 + 0.2 * rnd() + 0.16 * Math.sin(16 * u)
+            level = 0.43 + 0.62 * rnd()
+          }
+          return (
+            level *
+            Math.exp(-0.58 * phase) *
+            (Math.sin(5 * phase + 1.72 * Math.sin(3 * phase)) + 2 * rnd() - 1)
+          )
+        })
+        for (let i = 0; i < 6; i++) {
+          const at = 0.067 + i * 0.127 + rnd() * 0.041
+          const d = Math.min(0.037, (0.004 + rnd() * 0.008) * dt)
+          const gain = 0.51 * (1 - 0.79 * at)
+          const side = rnd() - 0.5
+          tone(at, 2210 + 1960 * rnd(), gain, d, -1550, 0.52 * d, side, d * 0.09, 4 * d)
+          noise(at, 1100, 13700, gain * 1.6, d * 0.49, d * 0.11, side, d * 2)
+        }
         break
       }
       case 'arc': {
